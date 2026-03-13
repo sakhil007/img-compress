@@ -1,0 +1,1380 @@
+<?php
+/*
+Template Name: Quiz / Self-Assessment Tool New Final
+*/
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+		<link rel="stylesheet" href="<?php echo get_template_directory_uri(); ?>/css/bootstrap.min.css">
+		<link rel="stylesheet" href="<?php echo get_template_directory_uri(); ?>/css/bootstrap-select.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+		<link rel="stylesheet" href="<?php echo get_template_directory_uri(); ?>/css/stellarnav.min.css">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+		<title>Self-Assessment Tool • Ringgold Recovery Meeting</title>
+		<style>
+			/* ── SITE HEADER (unchanged from original) ── */
+			.rbt-header { position: relative; z-index: 99; }
+			.rbt-header .rbt-header-wrapper .container { position: relative; }
+			.rbt-header.innerHead .rbt-header-wrapper.header-transparent {
+				background: #ffffffe8;
+				position: fixed;
+				box-shadow: 0 0 10px;
+				width: 100%;
+			}
+			.rbt-header-wrapper .rbt-header-content { display: flex; align-items: center; margin: 0 -5px; }
+			.rbt-header .mainmenu-nav .mainmenu {
+				display: flex; margin: 0; padding: 0; justify-content: end;
+			}
+			.rbt-header .mainmenu-nav .mainmenu li a {
+				color: var(--color-heading); font-size: 17px; font-weight: 800;
+				padding: 0 17px; display: flex; align-items: center; height: 80px;
+				line-height: 80px; transition: 0.3s; text-decoration: none;
+			}
+			.rbt-header .mainmenu-nav .mainmenu li a:hover, a:focus, a:active { color: #2f57ef; }
+			.rbt-header .mainmenu-nav .mainmenu li {
+				margin-top: 0; margin-bottom: 0; position: relative; list-style: none;
+			}
+			.logo-text { font-size: 22px; font-weight: bold; text-transform: uppercase; }
+			.mainbar-row { display: flex; justify-content: space-between; }
+			.rbt-header .logo a img { max-width: 150px !important; object-fit: cover; }
+			.container-fluid {
+				width: 100%; padding-right: var(--bs-gutter-x,.75rem); padding-left: var(--bs-gutter-x,.75rem);
+				margin-right: auto; margin-left: auto;
+			}
+			.rbt-page-banner-wrapper {
+				padding: 65px 0px 65px; position: relative; background-position: center;
+				background-repeat: no-repeat; background-size: cover; z-index: 1;
+				display: flex; justify-content: flex-start; flex-direction: column;
+				margin: 0 auto; width: 100%; overflow: hidden;
+			}
+			.rbt-page-banner-wrapper::after {
+				position: absolute; content: ""; top: 0; bottom: 0; left: 0; right: 0;
+				background-color: rgba(0, 0, 0, 0.51); z-index: 1;
+			}
+			.page-list { padding: 0; margin: 0; list-style: none; position: relative; z-index: 9; }
+			.page-list li { display: inline-block; font-size: 14px; color: #fff; font-weight: 800; margin: 0; }
+			.page-list li:last-child { padding-left: 10px; opacity: 0.6; }
+			.page-list li a { color: #fff; font-weight: 600; text-decoration: none; font-family: 'Arial Black'; padding-right: 10px; }
+			.rbt-page-banner-wrapper .rbt-banner-content-top .title-wrapper {
+				display: flex; justify-content: flex-start; align-items: center; margin-top: 20px; margin-bottom: 20px;
+			}
+			.rbt-page-banner-wrapper .rbt-banner-content-top .title-wrapper .title {
+				color: #fff; font-family: 'Arial Black'; z-index: 9;
+			}
+			.page-list li .icon-right i { color: #fff; z-index: 9; font-size: 8px; font-weight: 600; }
+			/* ── FOOTER ── */
+			.social-default { display: flex; flex-wrap: wrap; padding: 0; margin: 8px; list-style: none; justify-content: center; }
+			.social-default li { margin: 5px; }
+			.rbt-btn.btn-border-gradient {
+				background: linear-gradient(90deg, #CFA2E8, #637FEA); border: none; outline: none; cursor: pointer;
+				position: relative; z-index: 10; color: var(--color-heading); box-shadow: 0 10px 13px 0 rgba(209,211,237,.39);
+				border-radius: 30px; font-size: 12px; font-weight: bold; text-transform: uppercase; text-decoration: none;
+			}
+			.social-default li a { transition: 0.3s; }
+			.social-default li a:hover { background-color: #2f57ef; color: #fff; }
+			.rbt-btn.btn-border-gradient::before {
+				content: ""; z-index: -1; top: 3px; left: 3px; position: absolute; background: #fff;
+				width: calc(100% - 6px); height: calc(100% - 6px); border-radius: 50%;
+			}
+			.rbt-btn.btn-border-gradient i { font-size: 15px; padding-left: 2px; }
+			.contact-btn .rbt-btn.btn-border-gradient i { font-size: 12px; }
+			.contact-btn .rbt-btn.btn-border-gradient {
+				position: relative; display: inline-block; padding: 20px 30px; border-radius: 50px;
+				background: linear-gradient(90deg, #CFA2E8, #637FEA); border: none; outline: none; cursor: pointer;
+				z-index: 1; color: #192335; font-size: 12px; font-weight: 700; font-family: 'Arial Black';
+				letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 10px 13px rgba(209,211,237,.39);
+				transition: all .3s ease; margin-top: 10px; width: max-content;
+			}
+			.contact-btn .rbt-btn.btn-border-gradient::before {
+				content: ""; position: absolute; inset: 3px; background: #fff; border-radius: inherit; z-index: -1; transition: all .3s ease;
+			}
+			.rbt-btn.hover-icon-reverse .btn-icon+.btn-icon-1 {
+				margin-inline-end: 0; margin-inline-start: 0; display: inline-block; opacity: 0;
+				transform: transform .45s cubic-bezier(.4,0,.2,1), opacity .9s ease;
+				will-change: transform, opacity; order: -2;
+			}
+			.rbt-btn.hover-icon-reverse .btn-icon+.btn-icon-1 i { padding-left: 0; padding-right: 6px; }
+			.contact-btn .rbt-btn.btn-border-gradient:hover .btn-text { transform: translateX(+8px); padding-left: 15px; }
+			.contact-btn .rbt-btn.btn-border-gradient:hover .btn-icon.first { transform: translateX(+8px); }
+			.rbt-btn:hover.hover-icon-reverse .btn-icon-1 { opacity: 1; transform: scalex(1); transition-delay: 1s; }
+			.rbt-btn:hover.hover-icon-reverse .btn-icon { opacity: 0; transform: translatex(10px); }
+			.rbt-btn.hover-icon-reverse .icon-reverse-wrapper { display: flex; align-items: center; justify-content: center; }
+			.rbt-btn.hover-icon-reverse .btn-text {
+				display: inline-block; transition: transform .6s .125s cubic-bezier(.1,.75,.25,1); margin-inline-start: -23px;
+			}
+			.rbt-btn.hover-icon-reverse .btn-icon+.btn-icon-1 {
+				display: inline-block; transition: opacity .4s .25s, transform .6s .25s;
+				transition-timing-function: cubic-bezier(.1,.75,.25,1);
+			}
+			.rbt-btn i { padding-left: 3px; display: inline-block; top: 0; position: relative; font-size: 17px; }
+			hr:not([size]) { height: 1px; }
+			.rbt-separator::after {
+				position: absolute; content: ""; height: 20px; width: 1px; background: #e6e3f1; top: 50%; transform: translateY(-50%);
+			}
+			.footer-style-1 .footer-top { padding-bottom: 20px !important; }
+			.bg-color-darker, .bg-color-dark { background-color: #525260; color: #ffffff; }
+			.copyright-style-1 p { color: #ffffffab; font-size: 16px; line-height: 25px; font-weight: 800; font-family: 'Arial Black'; }
+			.rbt-link-hover a { position: relative; color: #ffffffab; text-decoration: none; }
+			.ptb--20 { padding: 20px 0 !important; }
+			.bg-color-darker { background: #192335; }
+			.rbt-link-hover a::after {
+				content: ""; position: absolute; width: 100%; height: 2px; bottom: 0; left: 0;
+				background-color: currentColor; transform: scaleX(0); transform-origin: bottom right; transition: transform .3s; color: #ffffffab;
+			}
+			footer .footer-widget h5 { font-family: 'Arial Black'; }
+			footer { padding-top: 90px; }
+			footer .menu { display: grid; grid-template-columns: auto auto; column-gap: 90px; padding-left: 0; }
+			.footer-widget .ft-link li { margin: 0; list-style: none; font-size: 18px; line-height: 34px; }
+			.footer-widget .ft-link li a:after {
+				content: ""; position: absolute; width: 100%; height: 2px; bottom: 0; left: 0;
+				background-color: currentColor; transform: scaleX(0); transform-origin: bottom right; transition: transform .3s;
+			}
+			.footer-widget .ft-link li a:hover:after { transform-origin: bottom left; transform: scaleX(1); }
+			.footer-widget .ft-link li a { color: #6b7385; display: inline-block; position: relative; font-size: 12px; font-weight: 600; font-family: 'Arial Black'; text-decoration: none; }
+			.footer-widget .ft-link li a:hover { color: #2f57ef !important; }
+			.footer-widget .logo a { font-weight: 600; font-size: 24px; }
+			.footer-top .logo img { max-width: 150px; object-fit: cover; }
+			footer .footer-logo { text-align: center; }
+
+			/* ── QUIZ APP STYLES ── */
+			:root {
+				--teal: #1a7a6e;
+				--teal-light: #e8f5f3;
+				--teal-mid: #c4e8e3;
+				--navy: #1c2e4a;
+				--warm-gray: #f5f4f0;
+				--border: #dde3e8;
+				--text: #2c3e50;
+				--muted: #6b7280;
+				--white: #ffffff;
+				--green: #16a34a;
+				--amber: #b45309;
+				--red: #b91c1c;
+				--radius: 14px;
+				--shadow: 0 4px 24px rgba(0,0,0,0.07);
+			}
+			.mainbody {
+				font-family: 'DM Sans', sans-serif;
+				max-width: 780px;
+				margin: 0 auto;
+				padding: 2.5rem 1.25rem 4rem;
+				background: var(--warm-gray);
+				color: var(--text);
+				line-height: 1.65;
+			}
+			#app { min-height: 60vh; }
+			/* Screen fade */
+			.screen-fade { animation: fadeSlide .38s ease both; }
+			@keyframes fadeSlide {
+				from { opacity: 0; transform: translateY(12px); }
+				to   { opacity: 1; transform: translateY(0); }
+			}
+			/* ── Cards ── */
+			.quiz-card {
+				background: var(--white);
+				border-radius: var(--radius);
+				padding: 2.25rem 2.5rem;
+				box-shadow: var(--shadow);
+				margin-bottom: 1.5rem;
+			}
+			/* ── Typography ── */
+			.quiz-title {
+				font-family: 'Lora', serif;
+				font-size: 1.85rem;
+				font-weight: 600;
+				color: var(--navy);
+				margin: 0 0 0.5rem;
+				line-height: 1.3;
+			}
+			.quiz-subtitle {
+				font-size: 0.95rem;
+				color: var(--muted);
+				margin-bottom: 1.8rem;
+				padding-bottom: 1.4rem;
+				border-bottom: 1px solid var(--border);
+			}
+			.quiz-intro-text {
+				font-size: 1rem;
+				color: var(--text);
+				line-height: 1.75;
+				margin-bottom: 1.5rem;
+			}
+			/* ── Welcome screen ── */
+			.welcome-badge {
+				display: inline-flex;
+				align-items: center;
+				gap: 7px;
+				background: var(--teal-light);
+				color: var(--teal);
+				font-size: 0.8rem;
+				font-weight: 600;
+				letter-spacing: .04em;
+				text-transform: uppercase;
+				padding: 5px 14px;
+				border-radius: 50px;
+				margin-bottom: 1.5rem;
+			}
+			.welcome-badge i { font-size: 0.75rem; }
+			.pill-row {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+				margin-top: 1.5rem;
+				margin-bottom: 0.5rem;
+			}
+			.pill {
+				/* background: var(--teal-light); */
+				color: var(--teal);
+				border-radius: 50px;
+				font-size: 0.82rem;
+				font-weight: 500;
+				padding: 5px 13px;
+			}
+			/* ── Concern checkboxes ── */
+			.concern-grid {
+				display: grid;
+				grid-template-columns: 1fr;
+				gap: 10px;
+				margin: 1.2rem 0 2rem;
+			}
+			/* FIX: concern-item is now a div, not a label — avoids double-fire */
+			.concern-item {
+				display: flex;
+				align-items: flex-start;
+				gap: 12px;
+				padding: 1rem 1.2rem;
+				border: 1.5px solid var(--border);
+				border-radius: 10px;
+				cursor: pointer;
+				transition: border-color .2s, background .2s;
+				user-select: none;
+				-webkit-user-select: none;
+			}
+			.concern-item:hover { border-color: var(--teal); background: var(--teal-light); }
+			.concern-item.selected { border-color: var(--teal); background: var(--teal-light); }
+			/* Custom checkbox appearance */
+			.concern-checkbox {
+				width: 18px;
+				height: 18px;
+				min-width: 18px;
+				margin-top: 2px;
+				border: 2px solid var(--border);
+				border-radius: 4px;
+				background: var(--white);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				transition: background .15s, border-color .15s;
+				flex-shrink: 0;
+			}
+			.concern-item.selected .concern-checkbox {
+				background: var(--teal);
+				border-color: var(--teal);
+			}
+			.concern-item.selected .concern-checkbox::after {
+				content: '';
+				display: block;
+				width: 5px;
+				height: 9px;
+				border: 2px solid white;
+				border-top: none;
+				border-left: none;
+				transform: rotate(45deg) translateY(-1px);
+			}
+			.concern-label { font-size: 0.97rem; line-height: 1.4; color: var(--text); font-weight: 500; }
+			.concern-label span { display: block; font-size: 0.83rem; font-weight: 400; color: var(--muted); margin-top: 2px; }
+			/* ── Questions ── */
+			.section-intro {
+				background: var(--teal-light);
+				border-left: 3px solid var(--teal);
+				padding: 1rem 1.25rem;
+				border-radius: 0 8px 8px 0;
+				font-size: 0.92rem;
+				color: var(--text);
+				margin-bottom: 1.8rem;
+				font-style: italic;
+			}
+			.question-block {
+				margin-bottom: 1.6rem;
+				padding-bottom: 1.4rem;
+				border-bottom: 1px solid #f0f0f0;
+			}
+			.question-block:last-of-type { border-bottom: none; }
+			.question-text {
+				font-size: 1rem;
+				font-weight: 500;
+				margin: 0 0 0.75rem;
+				color: var(--navy);
+			}
+			.question-number {
+				display: inline-block;
+				background: var(--teal);
+				color: white;
+				font-size: 0.72rem;
+				font-weight: 700;
+				border-radius: 50%;
+				width: 22px; height: 22px;
+				line-height: 22px;
+				text-align: center;
+				margin-right: 8px;
+				flex-shrink: 0;
+			}
+			.yn-group {
+				display: flex;
+				gap: 10px;
+			}
+			/* FIX: yn-label is a div now, not a label — avoids double-fire on mobile/Mac */
+			.yn-label {
+				display: flex;
+				align-items: center;
+				gap: 7px;
+				padding: 7px 20px;
+				border: 1.5px solid var(--border);
+				border-radius: 8px;
+				cursor: pointer;
+				font-size: 0.92rem;
+				font-weight: 500;
+				transition: all .2s;
+				color: var(--text);
+				-webkit-tap-highlight-color: transparent;
+				user-select: none;
+				-webkit-user-select: none;
+			}
+			.yn-label:hover { border-color: var(--teal); background: var(--teal-light); }
+			.yn-label.yes-selected { border-color: #333333; background: #333333; color: white; }
+			.yn-label.no-selected  { border-color: #333333; background: #333333; color: white; }
+			/* ── Progress ── */
+			.progress-wrap {
+				margin-bottom: 1.5rem;
+			}
+			.progress-label {
+				font-size: 0.82rem;
+				color: var(--muted);
+				margin-bottom: 5px;
+				display: flex;
+				justify-content: space-between;
+			}
+			.progress-bar-outer {
+				height: 5px;
+				background: var(--border);
+				border-radius: 99px;
+				overflow: hidden;
+			}
+			.progress-bar-inner {
+				height: 100%;
+				background: linear-gradient(90deg, var(--teal), #2db8a7);
+				border-radius: 99px;
+				transition: width .4s ease;
+			}
+			/* ── Buttons ── */
+			.btn-primary {
+				background: var(--teal);
+				color: white;
+				border: none;
+				padding: 0.85rem 2.2rem;
+				font-size: 1rem;
+				font-family: 'DM Sans', sans-serif;
+				font-weight: 600;
+				border-radius: 10px;
+				cursor: pointer;
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				transition: background .2s, transform .15s;
+				margin-top: 1.5rem;
+				-webkit-appearance: none;
+				touch-action: manipulation;
+			}
+			.btn-primary:hover { background: #155e54; transform: translateY(-1px); }
+			.btn-primary:disabled { background: #9ca3af; cursor: not-allowed; transform: none; }
+			.btn-row {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				margin-top: 1.5rem;
+				flex-wrap: wrap;
+			}
+			.btn-prev {
+				background: transparent;
+				color: var(--teal);
+				border: 1.5px solid var(--teal);
+				padding: 0.8rem 1.8rem;
+				font-size: 1rem;
+				font-family: 'DM Sans', sans-serif;
+				font-weight: 600;
+				border-radius: 10px;
+				cursor: pointer;
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				transition: background .2s, transform .15s;
+				-webkit-appearance: none;
+				touch-action: manipulation;
+			}
+			.btn-prev:hover { background: var(--teal-light); transform: translateY(-1px); }
+			.btn-row .btn-primary { margin-top: 0; }
+			.btn-secondary {
+				background: transparent;
+				color: var(--teal);
+				border: 1.5px solid var(--teal);
+				padding: 0.75rem 1.8rem;
+				font-size: 0.95rem;
+				font-family: 'DM Sans', sans-serif;
+				font-weight: 600;
+				border-radius: 10px;
+				cursor: pointer;
+				transition: all .2s;
+				margin-top: 0.75rem;
+				display: inline-block;
+			}
+			.btn-secondary:hover { background: var(--teal-light); }
+			/* ── Results ── */
+			.results-header {
+				text-align: center;
+				padding-bottom: 1.5rem;
+				margin-bottom: 1.5rem;
+				border-bottom: 1px solid var(--border);
+			}
+			.results-header .icon-circle {
+				width: 64px; height: 64px;
+				border-radius: 50%;
+				background: var(--teal-light);
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				margin-bottom: 1rem;
+			}
+			.results-header .icon-circle i { font-size: 1.6rem; color: var(--teal); }
+			.result-item {
+				background: var(--warm-gray);
+				border-radius: 10px;
+				padding: 1.25rem 1.5rem;
+				margin-bottom: 1rem;
+				border-left: 4px solid transparent;
+			}
+			.result-item.level-low    { border-left-color: var(--green); }
+			.result-item.level-mid    { border-left-color: #d97706; }
+			.result-item.level-high   { border-left-color: var(--red); }
+			.result-item-title { font-weight: 600; font-size: 1rem; color: var(--navy); margin-bottom: 4px; }
+			.result-badge {
+				display: inline-block;
+				font-size: 0.8rem;
+				font-weight: 600;
+				padding: 3px 12px;
+				border-radius: 50px;
+				margin-bottom: 8px;
+			}
+			.badge-low  { background: #dcfce7; color: var(--green); }
+			.badge-mid  { background: #fef3c7; color: #b45309; }
+			.badge-high { background: #fee2e2; color: var(--red); }
+			.result-copy { font-size: 0.92rem; color: #4b5563; line-height: 1.6; }
+			/* Universal header for results */
+			.result-universal-note {
+				font-size: 0.9rem;
+				color: var(--muted);
+				background: var(--white);
+				border-radius: 8px;
+				padding: 0.9rem 1.2rem;
+				margin-bottom: 1.5rem;
+				text-align: center;
+				font-style: italic;
+			}
+			/* ── Email section ── */
+			.email-card {
+				background: var(--teal-light);
+				border-radius: var(--radius);
+				padding: 1.75rem 2rem;
+				margin: 2rem 0;
+			}
+			.email-card h3 { font-family: 'Lora', serif; font-size: 1.15rem; margin: 0 0 0.75rem; color: var(--navy); }
+			.email-card p  { font-size: 0.88rem; color: #4b5563; margin: 0 0 1rem; }
+			.checkbox-row {
+				display: flex;
+				align-items: flex-start;
+				gap: 10px;
+				margin: 0.75rem 0;
+				font-size: 0.9rem;
+				color: var(--text);
+			}
+			.checkbox-row input[type="checkbox"] {
+				width: 16px; height: 16px; margin-top: 2px; accent-color: var(--teal); flex-shrink: 0; cursor: pointer;
+			}
+			.email-input {
+				width: 100%;
+				padding: 0.8rem 1rem;
+				margin: 0.5rem 0;
+				border: 1.5px solid var(--border);
+				border-radius: 8px;
+				font-family: 'DM Sans', sans-serif;
+				font-size: 0.95rem;
+				box-sizing: border-box;
+				transition: border-color .2s;
+			}
+			.email-input:focus { outline: none; border-color: var(--teal); }
+			.email-input:disabled { background: #f1f5f9; color: #9ca3af; }
+			.disclaimer-text {
+				font-size: 0.8rem;
+				color: #9ca3af;
+				margin-top: 0.5rem;
+				font-style: italic;
+			}
+			/* ── Next Steps ── */
+			.next-steps-grid {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 12px;
+				margin: 1.25rem 0;
+			}
+			@media (max-width: 560px) { .next-steps-grid { grid-template-columns: 1fr; } }
+			.next-step-item {
+				background: var(--white);
+/* 				border: 1.5px solid var(--border); */
+				border-radius: 10px;
+				padding: 1rem 1.1rem;
+				font-size: 0.9rem;
+				color: var(--text);
+				display: flex;
+				gap: 10px;
+				align-items: flex-start;
+			}
+			.next-step-item i { color: var(--teal); margin-top: 2px; font-size: 1rem; flex-shrink: 0; }
+			/* ── Meeting invite ── */
+			.meeting-card {
+				background: var(--navy);
+				color: white;
+				border-radius: var(--radius);
+				padding: 2rem 2.25rem;
+				margin: 2rem 0;
+			}
+			.meeting-card h3 { font-family: 'Lora', serif; font-size: 1.25rem; margin: 0 0 0.75rem; }
+			.meeting-card p  { font-size: 0.92rem; color: rgba(255,255,255,0.82); line-height: 1.7; margin: 0 0 1.25rem; }
+			.btn-white {
+				background: white; color: var(--navy);
+				border: none; padding: 0.8rem 1.8rem;
+				font-size: 0.95rem; font-family: 'DM Sans', sans-serif; font-weight: 700;
+				border-radius: 8px; cursor: pointer; transition: opacity .2s;
+				text-decoration: none; display: inline-block;
+			}
+			.btn-white:hover { opacity: 0.9; color: var(--navy); }
+			/* ── FAQ ── */
+			.faq-item {
+				border-bottom: 1px solid var(--border);
+				padding: 1rem 0;
+			}
+			.faq-item:last-child { border-bottom: none; }
+			.faq-question {
+				font-weight: 600;
+				font-size: 0.97rem;
+				color: var(--navy);
+				cursor: pointer;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 10px;
+			}
+			.faq-question i { color: var(--teal); font-size: 0.85rem; flex-shrink: 0; transition: transform .25s; }
+			.faq-question.open i { transform: rotate(180deg); }
+			.faq-answer {
+				font-size: 0.92rem;
+				color: #4b5563;
+				line-height: 1.7;
+				margin-top: 0.6rem;
+				display: none;
+			}
+			.faq-answer.open { display: block; }
+			/* ── Responsive ── */
+			@media screen and (max-width: 1200px) {
+				.rbt-header .mainmenu-nav .mainmenu li a { padding: 0 10px; }
+			}
+			@media screen and (max-width: 1024px) {
+				.rbt-header .mainmenu-nav .mainmenu {
+					background: rgba(0,0,0,0.8); backdrop-filter: blur(15px);
+					position: fixed; left: 0; top: 0; height: 100vh; width: 100%;
+				}
+				.nav-blur { background: #fff; width: 400px; height: 100vh; position: fixed; left: 0; top: 0; display: block !important; padding: 60px 50px; }
+				.stellarnav .icon-close { right: 67%; top: 7%; z-index: 999; }
+				.rbt-header .mainmenu-nav .mainmenu li a { height: auto; line-height: 25px; padding: 5px 20px; border-bottom: 1px solid #e6e3f1; }
+				.nav-blur img { max-height: 45px; }
+				.side-logo { display: block !important; padding-bottom: 30px; }
+			}
+			@media (max-width: 600px) {
+				.quiz-card { padding: 1.5rem 1.25rem; }
+				.quiz-title { font-size: 1.45rem; }
+				.next-steps-grid { grid-template-columns: 1fr; }
+				.meeting-card { padding: 1.5rem 1.25rem; }
+			}
+		</style>
+		<?php wp_head(); ?>
+	</head>
+	<body>
+
+		<header class="rbt-header rbt-header-10 innerHead ">
+			<div class="rbt-sticky-placeholder" style="height: 0px;"></div>
+			<div class="rbt-header-wrapper pt-3 header-space-betwween header-transparent header-sticky dark-header-transparent">
+				<div class="container">
+					<div class="mainbar-row rbt-navigation-start align-items-center">
+						<div class="header-left rbt-header-content">
+							<div class="header-info">
+								<div class="logo logo-dark">
+									<a href="https://ringgoldrecoverymeeting.com" class="logo-text" contenteditable="false" style="cursor: pointer;">
+										<img class="w-100 rbt-radius" src="https://ringgoldrecoverymeeting.com/wp-content/uploads/2025/02/logo-1.png" alt="ring-gold-logo">
+									</a>
+								</div>
+							</div>
+						</div>
+						<div class="rbt-main-navigation">
+							<nav class="stellarnav mainmenu-nav">
+								<div class="menu-main_menu-container">
+									<ul id="menu-main_menu" class="mainmenu">
+										<div class="nav-blur d-flex">
+											<a href="https://ringgoldrecoverymeeting.com" class="logo-text side-logo d-none" contenteditable="false" style="cursor: pointer;">
+												<img class="img-fluid rbt-radius" src="https://ringgoldrecoverymeeting.com/wp-content/uploads/2025/02/logo-1.png" alt="ring-gold-logo">
+											</a>
+											<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home position-static"><a href="https://ringgoldrecoverymeeting.com/" contenteditable="false" style="cursor: pointer;">Home</a></li>
+											<li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-142 current_page_item position-static"><a href="https://ringgoldrecoverymeeting.com/about-recovery/" contenteditable="false" style="cursor: pointer;">About Recovery</a></li>
+											<li class="menu-item menu-item-type-post_type menu-item-object-page position-static"><a href="https://ringgoldrecoverymeeting.com/the-12-steps/" contenteditable="false" style="cursor: pointer;">The 12 Steps</a></li>
+											<li class="menu-item menu-item-type-post_type menu-item-object-page position-static"><a href="https://ringgoldrecoverymeeting.com/contact/" contenteditable="false" style="cursor: pointer;">Contact</a></li>
+											<li class="menu-item menu-item-type-post_type menu-item-object-page position-static"><a href="https://ringgoldrecoverymeeting.com/testimonies/" contenteditable="false" style="cursor: pointer;">Testimonies</a></li>
+											<li class="menu-item menu-item-type-post_type menu-item-object-page position-static"><a href="https://ringgoldrecoverymeeting.com/talking-recovery/" contenteditable="false" style="cursor: pointer;">Talking Recovery</a></li>
+										</div>
+									</ul>
+								</div>
+							</nav>
+						</div>
+					</div>
+				</div>
+			</div>
+		</header>
+
+		<div class="rbt-page-banner-wrapper fixed-top-Banner" style="background-image:url('https://ringgoldrecoverymeeting.com/wp-content/uploads/2025/01/banner-img.jpg')">
+			<div class="rbt-banner-image"></div>
+			<div class="rbt-banner-content">
+				<div class="rbt-banner-content-top pt-5">
+					<div class="container">
+						<div class="row">
+							<div class="col-lg-12">
+								<ul class="page-list pt-5 mt-5">
+									<li class="rbt-breadcrumb-item">
+										<a href="https://ringgoldrecoverymeeting.com">Home</a>
+									</li>
+									<li><div class="icon-right"><i class="fa-solid fa-greater-than"></i></div></li>
+									<li class="rbt-breadcrumb-item active">Self-Assessment Tool</li>
+								</ul>
+								<div class="title-wrapper">
+									<h2 class="title mb--0">Self-Assessment Tool</h2>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="mainbody">
+			<div id="app">
+				<?php wp_nonce_field('quiz_nonce', 'quiz_nonce_field'); ?>
+				<div id="content"></div>
+			</div>
+		</div>
+
+		<footer class="rbt-footer footer-style-1 bg-color-white overflow-hidden">
+			<div class="footer-top">
+				<div class="container">
+					<div class="row g-5">
+						<div class="col-lg-3 col-md-12 col-12">
+							<div class="footer-widget footer-logo">
+								<div class="logo logo-dark">
+									<a href="https://ringgoldrecoverymeeting.com">
+										<img src="https://ringgoldrecoverymeeting.com/wp-content/uploads/2025/02/footer-logo.png" alt="" class="img-fluid">
+									</a>
+								</div>
+								<ul class="social-icon social-default justify-content-center mt--10">
+									<li><a href="https://www.facebook.com/RecoveryAtRinggold" target="_blank" class="rbt-btn btn-border-gradient radius-round d-flex justify-content-center align-items-center text-center social-img"><i class="fa-brands fa-facebook-f"></i></a></li>
+									<li><a href="https://www.instagram.com/recoveryatringgold/" target="_blank" class="rbt-btn btn-border-gradient radius-round d-flex justify-content-center align-items-center text-center social-img"><i class="fa-brands fa-instagram"></i></a></li>
+									<li><a href="" target="_blank" class="rbt-btn btn-border-gradient radius-round d-flex justify-content-center align-items-center text-center social-img"><i class="fa-brands fa-linkedin-in"></i></a></li>
+								</ul>
+								<div class="contact-btn mt--10">
+									<a class="rbt-btn hover-icon-reverse btn-border-gradient radius-round" href="https://ringgoldrecoverymeeting.com/contact/">
+										<div class="icon-reverse-wrapper">
+											<span class="btn-text">Connect With Us</span>
+											<span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
+											<span class="btn-icon-1"><i class="fa-solid fa-arrow-right"></i></span>
+										</div>
+									</a>
+								</div>
+								<div class="contact-btn mt--10">
+									<a class="rbt-btn hover-icon-reverse btn-border-gradient radius-round" href="https://ringgoldrecoverymeeting.com/step-study-archive">
+										<div class="icon-reverse-wrapper">
+											<span class="btn-text">Step Study Archive</span>
+											<span class="btn-icon"><i class="fa-solid fa-arrow-right"></i></span>
+											<span class="btn-icon-1"><i class="fa-solid fa-arrow-right"></i></span>
+										</div>
+									</a>
+								</div>
+							</div>
+						</div>
+						<div class="col-lg-9 col-md-12 col-12">
+							<div class="footer-widget">
+								<h5 class="ft-title">Links to recovery resources</h5>
+								<ul class="ft-link menu">
+									<li><a href="https://www.samhsa.gov/">Substance Abuse and Mental Health Services Administration (SAMHSA)</a></li>
+									<li><a href="https://www.drugabuse.gov">National Institute on Drug Abuse (NIDA)</a></li>
+									<li><a href="https://www.addictioncenter.com">Addiction Center</a></li>
+									<li><a href="https://www.aa.org">Alcoholics Anonymous (AA)</a></li>
+									<li><a href="https://www.na.org">Narcotics Anonymous (NA)</a></li>
+									<li><a href="https://www.smartrecovery.org">SMART Recovery</a></li>
+									<li><a href="https://www.ca.org">Cocaine Anonymous (CA)</a></li>
+									<li><a href="https://www.therecoveryvillage.com">The Recovery Village</a></li>
+									<li><a href="https://www.iocdf.org">International OCD Foundation (IOCDF)</a></li>
+									<li><a href="https://www.gamblersanonymous.org">Gamblers Anonymous</a></li>
+									<li><a href="https://www.saa-recovery.org">Sex Addicts Anonymous (SAA)</a></li>
+									<li><a href="https://www.emotionsanonymous.org">Emotions Anonymous (EA)</a></li>
+									<li><a href="https://www.oa.org">Overeaters Anonymous (OA)</a></li>
+									<li><a href="https://www.mindfulrecovery.org">Mindful Recovery</a></li>
+									<li><a href="https://www.nationaleatingdisorders.org">The National Eating Disorders Association (NEDA)</a></li>
+									<li><a href="https://www.psychologytoday.com">Psychology Today Therapy Directory</a></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="rbt-separator-mid">
+				<div class="container"><hr class="rbt-separator m-0"></div>
+			</div>
+			<div class="copyright-area copyright-style-1 ptb--20 bg-color-darker">
+				<div class="container">
+					<div class="row align-items-center">
+						<div class="col-8">
+							<p class="rbt-link-hover text-start color-white-off">Ringgold Recovery Meeting &nbsp; 2026 © All rights reserved</p>
+						</div>
+						<div class="col-4">
+							<p class="rbt-link-hover text-end color-white-off"><a href="privacy-policy">Privacy Policy</a></p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</footer>
+
+		<script src="<?php echo get_template_directory_uri(); ?>/js/bootstrap.min.js"></script>
+		<script src="<?php echo get_template_directory_uri(); ?>/js/stellarnav.min.js"></script>
+		<script>
+			jQuery(document).ready(function ($) {
+				jQuery('.stellarnav').stellarNav({ breakpoint: 1024, position: 'left', menuLabel: "" });
+			});
+		</script>
+
+		<script>
+			// ════════════════════════════════════════════════════════════
+			// DATA  — per RRM Assessment Tool Overview (Rev 2/10/26)
+			// ════════════════════════════════════════════════════════════
+
+			const ASSESSMENTS = {
+				alcohol: {
+					title: "Alcohol Use",
+					introText: "These questions explore patterns related to alcohol use over time. They are intended to support reflection and awareness, not to assign labels or diagnoses.",
+					questions: [
+						"Do you drink more than you originally intended?",
+						"Do you feel the need to cut back on drinking?",
+						"Do you drink to cope with stress, emotions, or problems?",
+						"Do you continue drinking despite negative consequences?",
+						"Do you feel guilt or shame about your drinking?",
+						"Do you drink alone or in secret?",
+						"Do you experience cravings or strong urges to drink?",
+						"Do you need more alcohol than before to feel the same effect?",
+						"Has drinking caused conflict with others?",
+						"Do you plan your day around opportunities to drink?"
+					],
+					clusterA: [0, 6, 7, 9]
+				},
+				drugs: {
+					title: "Drug Use",
+					introText: "These questions explore patterns related to drug use or medication misuse. Changes often happen gradually and may not always be obvious at first.",
+					questions: [
+						"Do you use drugs more often or in larger amounts than planned?",
+						"Do you feel unable to control or stop drug use?",
+						"Do you use drugs to escape emotional pain or stress?",
+						"Do you continue using despite problems it causes?",
+						"Do you hide or minimize your drug use?",
+						"Do you experience cravings or urges to use drugs?",
+						"Do you neglect responsibilities due to drug use?",
+						"Do you feel guilt, shame, or regret after using?",
+						"Do you plan your day around opportunities to use drugs?",
+						"Do you feel life is becoming unmanageable because of drug use?"
+					],
+					clusterA: [0, 1, 5, 8]
+				},
+				codependency: {
+					title: "Relationship Patterns & Codependency",
+					introText: "These questions explore common relationship patterns such as codependency, people-pleasing, difficulty setting boundaries, or feeling responsible for others' emotions or choices. Many people experience these patterns even when substances are not involved.",
+					questions: [
+						"Do you put others' needs ahead of your own, even at personal cost?",
+						"Do you feel responsible for other people's emotions or choices?",
+						"Do you struggle to say no, even when it causes stress?",
+						"Do you feel anxious when people you care about are upset?",
+						"Do you stay in relationships that feel draining or one-sided?",
+						"Do you feel guilty when prioritizing your own needs?",
+						"Do you avoid conflict to maintain peace or approval?",
+						"Does your sense of self-worth depend on being needed?",
+						"Do you feel angry when someone doesn't follow your advice?",
+						"Do you feel emotionally exhausted by relationship dynamics?"
+					],
+					clusterA: [1, 7, 8]
+				},
+				depression: {
+					title: "Depression & Mood",
+					introText: "These questions explore mood, motivation, and emotional energy. Everyone experiences low periods at times; this assessment is meant to support reflection, not diagnosis.",
+					questions: [
+						"Do you feel sad, empty, or hopeless most days?",
+						"Have you lost interest in activities you once enjoyed?",
+						"Do you experience low energy or fatigue?",
+						"Have you noticed changes in sleep or appetite?",
+						"Do you feel worthless or overly self-critical?",
+						"Do you struggle with motivation or focus?",
+						"Do you feel emotionally numb or disconnected?",
+						"Do you withdraw from others?",
+						"Do you feel overwhelmed by daily life?",
+						"Do these feelings feel hard to manage alone?"
+					],
+					clusterA: [0, 1]
+				},
+				anxiety: {
+					title: "Anxiety & Compulsive Thinking",
+					introText: "These questions explore patterns of worry, mental strain, or repetitive thinking that may affect daily life.",
+					questions: [
+						"Do you feel anxious or on edge frequently?",
+						"Do you worry excessively about many things?",
+						"Do you experience racing or repetitive thoughts?",
+						"Do you feel restless or unable to relax?",
+						"Do you avoid situations due to anxiety?",
+						"Do you experience physical symptoms of anxiety?",
+						"Do you feel driven to repeat certain thoughts or actions?",
+						"Do you feel mentally exhausted by worry?",
+						"Does anxiety interfere with daily life?",
+						"Do you feel overwhelmed by your thoughts?"
+					],
+					clusterA: [1, 2, 6]
+				}
+			};
+
+			const CONCERNS = [
+				{ key: 'alcohol',      label: 'Alcohol use' },
+				{ key: 'drugs',        label: 'Drug use (including misuse of medications)' },
+				{ key: 'codependency', label: 'Relationship patterns', sub: 'people-pleasing, codependency, difficulty setting boundaries' },
+				{ key: 'depression',   label: 'Depression or low mood' },
+				{ key: 'anxiety',      label: 'Anxiety, worry, or compulsive thinking' },
+				{ key: 'unsure',       label: "I'm not sure — I just know something feels off" }
+			];
+
+			// ════════════════════════════════════════════════════════════
+			// STATE
+			// ════════════════════════════════════════════════════════════
+			let state = {
+				screen: 'welcome',
+				selectedConcerns: [],
+				assessmentQueue: [],
+				currentAssessmentIdx: 0,
+				answers: {}
+			};
+
+			// ════════════════════════════════════════════════════════════
+			// SCORING
+			// ════════════════════════════════════════════════════════════
+			function computeWeightedScore(key) {
+				const ans = state.answers[key] || [];
+				const def = ASSESSMENTS[key];
+				let score = 0;
+				ans.forEach((v, i) => {
+					if (v === true) score += def.clusterA.includes(i) ? 2 : 1;
+				});
+				return score;
+			}
+
+			function countYes(key) {
+				const ans = state.answers[key] || [];
+				return ans.filter(v => v === true).length;
+			}
+
+			function getLevel(yesCount) {
+				if (yesCount <= 2) return 'low';
+				if (yesCount <= 5) return 'mid';
+				return 'high';
+			}
+
+			const LEVEL_LABELS = {
+				low:  'Minimal Current Indicators',
+				mid:  'Patterns Worth Paying Attention To',
+				high: 'Patterns That May Benefit from Additional Support'
+			};
+
+			const LEVEL_COPY = {
+				low:  'Your responses suggest minimal current indicators in this area. While challenges may still arise from time to time, there are few signs right now that this issue is creating significant difficulty.',
+				mid:  'Your responses suggest patterns worth paying attention to. Many people in this range notice recurring stress, emotional strain, or difficulty maintaining balance. Awareness is often the first step toward meaningful change.',
+				high: 'Your responses suggest patterns that may benefit from additional support. These experiences can feel difficult to manage alone, and many people find that connection, education, or outside support makes a meaningful difference.'
+			};
+
+			// ════════════════════════════════════════════════════════════
+			// RENDER
+			// ════════════════════════════════════════════════════════════
+			function render() {
+				const content = document.getElementById('content');
+				window.scrollTo({ top: 0, behavior: 'smooth' });
+				if (state.screen === 'welcome')    { renderWelcome(content);    return; }
+				if (state.screen === 'concerns')   { renderConcerns(content);   return; }
+				if (state.screen === 'assessment') { renderAssessment(content); return; }
+				if (state.screen === 'results')    { renderResults(content);    return; }
+			}
+
+			// ── SCREEN 1 — Welcome ──
+			function renderWelcome(content) {
+				content.innerHTML = `
+<div class="quiz-card screen-fade">
+<div class="welcome-badge"><i class="fa-solid fa-shield-halved"></i> Private &amp; Informational</div>
+<h1 class="quiz-title">Welcome</h1>
+<div class="quiz-subtitle">Not a diagnostic tool &nbsp;·&nbsp; No right or wrong answers</div>
+<p class="quiz-intro-text">
+This self-assessment is designed to help you reflect on patterns or experiences that may be affecting your well-being.
+It is <strong>not a diagnostic tool</strong>, and there are no right or wrong answers.
+			</p>
+<p class="quiz-intro-text">
+Your responses are private and voluntary. <strong>You may complete this self-assessment for yourself or based on what
+you're noticing in the behavior of someone you care about.</strong> If you are answering on behalf of someone else,
+respond based on your observations rather than assumptions, and answer as honestly as you can.
+			</p>
+<p class="quiz-intro-text">
+Many people begin this process simply because something doesn't feel quite right. This tool is meant to support
+awareness and exploration — nothing more.
+			</p>
+<div class="pill-row">
+<span class="pill"><i class="fa-solid fa-lock" style="font-size:.75em; margin-right:4px;"></i> Completely private</span>
+<span class="pill"><i class="fa-solid fa-clock" style="font-size:.75em; margin-right:4px;"></i> 5–10 minutes</span>
+<span class="pill"><i class="fa-solid fa-heart" style="font-size:.75em; margin-right:4px;"></i> No judgment</span>
+			</div>
+<button class="btn-primary" onclick="goToConcerns()">
+Continue <i class="fa-solid fa-arrow-right"></i>
+			</button>
+			</div>`;
+			}
+
+			// ── SCREEN 2 — Concerns ──
+			// FIX: Using div elements with data attributes instead of label+checkbox
+			// to prevent the double-fire bug on Mac / iOS Safari
+			function renderConcerns(content) {
+				const checked = state.selectedConcerns;
+				const items = CONCERNS.map(c => `
+<div class="concern-item${checked.includes(c.key) ? ' selected' : ''}"
+data-key="${c.key}"
+role="checkbox"
+aria-checked="${checked.includes(c.key) ? 'true' : 'false'}"
+tabindex="0">
+<div class="concern-checkbox"></div>
+<div class="concern-label">${c.label}${c.sub ? `<span>${c.sub}</span>` : ''}</div>
+			</div>`).join('');
+
+				content.innerHTML = `
+<div class="quiz-card screen-fade">
+<h2 class="quiz-title">Which of the following feels most relevant to what you're experiencing right now?</h2>
+<div class="quiz-subtitle">Select all that apply. If you choose more than one option, you will be presented with the related assessment questions for each topic in the order shown above. After completing all questions, your results for each assessment will be displayed in the same order.</div>
+<p style="font-size:.88rem; color:var(--muted); font-style:italic; margin-bottom:1rem;">
+Answer based on what feels generally true over time — not just on a single day.<br>
+You may answer for yourself or for someone you care about.
+			</p>
+<div class="concern-grid" id="concernGrid">${items}</div>
+<button class="btn-primary" id="concernBtn" onclick="processConcerns()" ${checked.length === 0 ? 'disabled' : ''}>
+Continue <i class="fa-solid fa-arrow-right"></i>
+			</button>
+			</div>`;
+
+				// Attach click listeners after DOM insertion — one clean handler per item
+				document.querySelectorAll('.concern-item').forEach(function(el) {
+					el.addEventListener('click', function(e) {
+						e.preventDefault();
+						e.stopPropagation();
+						var key = el.getAttribute('data-key');
+						var idx = state.selectedConcerns.indexOf(key);
+						if (idx === -1) {
+							state.selectedConcerns.push(key);
+							el.classList.add('selected');
+							el.setAttribute('aria-checked', 'true');
+						} else {
+							state.selectedConcerns.splice(idx, 1);
+							el.classList.remove('selected');
+							el.setAttribute('aria-checked', 'false');
+						}
+						var btn = document.getElementById('concernBtn');
+						if (btn) btn.disabled = (state.selectedConcerns.length === 0);
+					});
+
+					// Keyboard accessibility (Space / Enter)
+					el.addEventListener('keydown', function(e) {
+						if (e.key === ' ' || e.key === 'Enter') {
+							e.preventDefault();
+							el.click();
+						}
+					});
+				});
+			}
+
+			// ── SCREEN 3 — Assessment ──
+			function renderAssessment(content) {
+				const idx = state.currentAssessmentIdx;
+				const queue = state.assessmentQueue;
+				const key = queue[idx];
+				const def = ASSESSMENTS[key];
+				const ans = state.answers[key] || Array(10).fill(null);
+				const answered = ans.filter(v => v !== null).length;
+				const pct = Math.round((answered / 10) * 100);
+
+				// FIX: yn-label is now a <div> with data attributes — no native input involved
+				// This prevents the double-fire issue on macOS Safari / iOS where clicking a
+				// <label> triggers both the label's onclick AND the input's onchange
+				const qHtml = def.questions.map((q, i) => `
+<div class="question-block" id="qb-${i}">
+<p class="question-text">
+<span class="question-number">${i + 1}</span>${q}
+			</p>
+<div class="yn-group">
+<div class="yn-label${ans[i] === true  ? ' yes-selected' : ''}"
+data-qkey="${key}" data-qidx="${i}" data-val="yes"
+role="radio" aria-checked="${ans[i] === true ? 'true' : 'false'}" tabindex="0">
+Yes
+			</div>
+<div class="yn-label${ans[i] === false ? ' no-selected'  : ''}"
+data-qkey="${key}" data-qidx="${i}" data-val="no"
+role="radio" aria-checked="${ans[i] === false ? 'true' : 'false'}" tabindex="0">
+No
+			</div>
+			</div>
+			</div>`).join('');
+
+				const isLast = (idx === queue.length - 1);
+				const allAnswered = ans.every(v => v !== null);
+
+				content.innerHTML = `
+<div class="screen-fade">
+<div class="progress-wrap">
+<div class="progress-label">
+<span>Assessment ${idx + 1} of ${queue.length}</span>
+<span id="pctLabel">${pct}% answered</span>
+			</div>
+<div class="progress-bar-outer">
+<div class="progress-bar-inner" id="progressBar" style="width:${pct}%"></div>
+			</div>
+			</div>
+<div class="quiz-card">
+<h2 class="quiz-title">${def.title}</h2>
+<div class="section-intro">${def.introText}</div>
+${qHtml}
+<div class="btn-row">
+${idx > 0
+					? `<button class="btn-prev" onclick="goToPreviousAssessment()"><i class="fa-solid fa-arrow-left"></i> Previous Section</button>`
+				: `<button class="btn-prev" onclick="goBackToConcerns()"><i class="fa-solid fa-arrow-left"></i> Previous Section</button>`
+			}
+<button class="btn-primary" id="continueAssessBtn" onclick="finishAssessment()" ${allAnswered ? '' : 'disabled'}>
+${isLast ? 'See My Results' : 'Next Section'} <i class="fa-solid fa-arrow-right"></i>
+			</button>
+			</div>
+			</div>
+			</div>`;
+
+				// Attach answer listeners after DOM insertion
+				document.querySelectorAll('.yn-label').forEach(function(el) {
+					el.addEventListener('click', function(e) {
+						e.preventDefault();
+						e.stopPropagation();
+						var qkey = el.getAttribute('data-qkey');
+						var qidx = parseInt(el.getAttribute('data-qidx'), 10);
+						var val  = el.getAttribute('data-val') === 'yes';
+						handleAnswer(qkey, qidx, val);
+					});
+
+					el.addEventListener('keydown', function(e) {
+						if (e.key === ' ' || e.key === 'Enter') {
+							e.preventDefault();
+							el.click();
+						}
+					});
+				});
+			}
+
+			// Centralised answer handler — called only once per interaction
+			function handleAnswer(key, idx, value) {
+				if (!state.answers[key]) state.answers[key] = Array(10).fill(null);
+				state.answers[key][idx] = value;
+
+				// Update visual state for this question's labels
+				var block = document.getElementById('qb-' + idx);
+				if (block) {
+					block.querySelectorAll('.yn-label').forEach(function(l) {
+						l.classList.remove('yes-selected', 'no-selected');
+						l.setAttribute('aria-checked', 'false');
+					});
+					var selectedEl = block.querySelector('[data-val="' + (value ? 'yes' : 'no') + '"]');
+					if (selectedEl) {
+						selectedEl.classList.add(value ? 'yes-selected' : 'no-selected');
+						selectedEl.setAttribute('aria-checked', 'true');
+					}
+				}
+
+				// Update progress bar & button
+				var ans = state.answers[key];
+				var answered = ans.filter(function(v) { return v !== null; }).length;
+				var pct = Math.round((answered / 10) * 100);
+				var pb = document.getElementById('progressBar');
+				if (pb) pb.style.width = pct + '%';
+				var pbLabel = document.getElementById('pctLabel');
+				if (pbLabel) pbLabel.textContent = pct + '% answered';
+				var btn = document.getElementById('continueAssessBtn');
+				if (btn) btn.disabled = (answered < 10);
+			}
+
+			// ── SCREEN 4 — Results ──
+			function renderResults(content) {
+				const queue = state.assessmentQueue;
+
+				let resultsHtml = queue.map(key => {
+					const def   = ASSESSMENTS[key];
+					const yes   = countYes(key);
+					const level = getLevel(yes);
+					return `
+<div class="result-item level-${level}">
+<div class="result-item-title">${def.title}</div>
+<span class="result-badge badge-${level}">${LEVEL_LABELS[level]}</span>
+<p class="result-copy">${LEVEL_COPY[level]}</p>
+			</div>`;
+				}).join('');
+
+				content.innerHTML = `
+<div class="screen-fade">
+<div class="quiz-card">
+<div class="results-header">
+<div class="icon-circle"><i class="fa-solid fa-circle-check"></i></div>
+<h2 class="quiz-title" style="margin-bottom:.3rem;">What Your Responses Suggest</h2>
+<p style="font-size:.92rem; color:var(--muted); max-width:500px; margin: 0 auto;">
+Based on your responses, certain patterns may be influencing how you're feeling.
+These results are <strong>informational only</strong> and are meant to support reflection, not provide a diagnosis.
+			</p>
+			</div>
+${resultsHtml}
+			</div>
+
+<div class="quiz-card">
+<h3 style="font-family:'Lora',serif; font-size:1.2rem; color:var(--navy); margin-bottom:.5rem;">Support &amp; Exploration Options</h3>
+<p style="font-size:.9rem; color:var(--muted); margin-bottom:1rem;">
+There is no single "right" next step. The options below are simply possibilities to consider based on what stood out for you.
+			</p>
+<div class="next-steps-grid">
+<div class="next-step-item"><i class="fa-solid fa-people-group"></i>Learn about peer support or recovery meetings</div>
+<div class="next-step-item"><i class="fa-solid fa-book-open"></i>Explore educational resources related to this concern</div>
+<div class="next-step-item"><i class="fa-solid fa-comments"></i>Talk with someone you trust</div>
+<div class="next-step-item"><i class="fa-solid fa-user-doctor"></i>Seek professional guidance</div>
+
+			</div>
+<a href="#" class="btn-primary" target="_blank" style="text-decoration: none;">Learn More <i class="fa-solid fa-arrow-right"></i> </a>
+			</div>
+
+<div class="email-card">
+<h3>Email My Results</h3>
+<p>If you'd like to keep a copy of your results, you may have them sent to an email address you provide.</p>
+<div class="checkbox-row">
+<input type="checkbox" id="emailCheck" onchange="toggleEmail()">
+<label for="emailCheck">I'd like to receive a copy of my results by email.</label>
+			</div>
+<input type="email" class="email-input" id="emailInput" placeholder="your@email.com" disabled oninput="updateSendBtn()">
+<p class="disclaimer-text">Your email will only be used to send your results and will not be stored or shared with any third party. We will not contact you unless you specifically request it.</p>
+<div class="checkbox-row" style="margin-top:1rem;">
+<input type="checkbox" id="confirmChk" onchange="updateSendBtn()">
+<label for="confirmChk">I understand this assessment is informational only and not a diagnosis.</label>
+			</div>
+<button class="btn-primary" id="sendBtn" disabled onclick="sendResults()">
+<i class="fa-solid fa-paper-plane"></i> Send My Results
+			</button>
+			</div>
+
+<div class="meeting-card">
+<h3>An Open Invitation</h3>
+<p>
+If you'd like to take another step — or simply learn more — you are welcome to visit a Ringgold Recovery Meeting gathering.
+Many people attend their first meeting just to <strong>listen</strong>. You are never required to speak, share personal details,
+or participate in any way that feels uncomfortable. You are welcome to sit quietly, observe, and leave at any time.
+			</p>
+<p>
+Whether you're exploring support for yourself, learning because you care about someone else, or just curious, you are welcome.
+If and when you decide to attend, you'll be met with understanding, not expectations.
+			</p>
+<a href="https://ringgoldrecoverymeeting.com/offers/" class="btn-white" target="_blank">Click Here for Details</a>
+			</div>
+
+<div class="quiz-card">
+<h3 style="font-family:'Lora',serif; font-size:1.2rem; color:var(--navy); margin-bottom:1rem;">Frequently Asked Questions</h3>
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFaq(this)">What does this result actually mean? <i class="fa-solid fa-chevron-down"></i></div>
+<div class="faq-answer">Your results reflect patterns suggested by your responses. They are meant to support awareness and reflection, not to define you or diagnose a condition. Many people find it helpful simply to see their experiences described in clear, non-judgmental language.</div>
+			</div>
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFaq(this)">Does this mean I have a diagnosis? <i class="fa-solid fa-chevron-down"></i></div>
+<div class="faq-answer">No. This self-assessment is not a diagnostic tool and does not determine whether you have a medical or mental health condition. Only a qualified professional can make a diagnosis.</div>
+			</div>
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFaq(this)">What if I don't agree with my results? <i class="fa-solid fa-chevron-down"></i></div>
+<div class="faq-answer">That's okay. You are the expert on your own experience. This tool is meant to start reflection and conversation — not to provide final answers. If something didn't resonate, it may still be helpful to notice why it didn't.</div>
+			</div>
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFaq(this)">What if I answered for someone I care about? <i class="fa-solid fa-chevron-down"></i></div>
+<div class="faq-answer">Many people use this tool to better understand patterns they're noticing in someone they care about. These results can help you reflect on what you're seeing, but they are not a substitute for open conversation or professional guidance.</div>
+			</div>
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFaq(this)">Do I need to do something next? <i class="fa-solid fa-chevron-down"></i></div>
+<div class="faq-answer">No action is required. Some people choose to explore support or resources right away. Others simply sit with what stood out to them. Both are valid.</div>
+			</div>
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFaq(this)">Will my results be saved or shared? <i class="fa-solid fa-chevron-down"></i></div>
+<div class="faq-answer">No. Your results are private. If you choose to email a copy to yourself, it will only be sent to the address you provide and will not be stored or shared.</div>
+			</div>
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFaq(this)">Can I take this assessment again later? <i class="fa-solid fa-chevron-down"></i></div>
+<div class="faq-answer">Yes. You're welcome to return to this tool at any time. Patterns can change, and revisiting questions later may offer new insight.</div>
+			</div>
+			</div>
+			</div>`;
+			}
+
+			// ════════════════════════════════════════════════════════════
+			// EVENT HANDLERS
+			// ════════════════════════════════════════════════════════════
+			window.goToConcerns = function() {
+				state.screen = 'concerns';
+				render();
+			};
+
+			window.processConcerns = function() {
+				if (state.selectedConcerns.length === 0) return;
+				const ORDER = ['alcohol', 'drugs', 'codependency', 'depression', 'anxiety'];
+				if (state.selectedConcerns.includes('unsure')) {
+					state.assessmentQueue = [...ORDER];
+				} else {
+					state.assessmentQueue = ORDER.filter(k => state.selectedConcerns.includes(k));
+				}
+				state.currentAssessmentIdx = 0;
+				state.answers = {};
+				state.screen = 'assessment';
+				render();
+			};
+
+			window.finishAssessment = function() {
+				const next = state.currentAssessmentIdx + 1;
+				if (next < state.assessmentQueue.length) {
+					state.currentAssessmentIdx = next;
+					render();
+				} else {
+					state.screen = 'results';
+					render();
+				}
+			};
+
+			window.goToPreviousAssessment = function() {
+				if (state.currentAssessmentIdx > 0) {
+					state.currentAssessmentIdx -= 1;
+					render();
+				}
+			};
+
+			window.goBackToConcerns = function() {
+				state.screen = 'concerns';
+				render();
+			};
+
+			// ── Email ──
+			window.toggleEmail = function() {
+				const chk   = document.getElementById('emailCheck');
+				const input = document.getElementById('emailInput');
+				if (input) input.disabled = !chk.checked;
+				updateSendBtn();
+			};
+
+			window.updateSendBtn = function() {
+				const chk   = document.getElementById('emailCheck');
+				const input = document.getElementById('emailInput');
+				const cfm   = document.getElementById('confirmChk');
+				const btn   = document.getElementById('sendBtn');
+				if (!btn || !cfm) return;
+				const emailOk = !chk.checked || (chk.checked && input && input.value.trim().length > 3);
+				btn.disabled  = !(cfm.checked && emailOk);
+			};
+
+			window.sendResults = function() {
+				const emailCheck = document.getElementById('emailCheck');
+				const emailInput = document.getElementById('emailInput');
+				const confirmChk = document.getElementById('confirmChk');
+				if (!confirmChk.checked) {
+					alert("Please confirm that you understand this is not a diagnosis.");
+					return;
+				}
+				const email = emailCheck.checked ? emailInput.value.trim() : '';
+
+				const sections = {};
+				state.assessmentQueue.forEach(key => {
+					const yesCount = countYes(key);
+					const level    = getLevel(yesCount);
+					sections[key]  = {
+						title:    ASSESSMENTS[key].title,
+						yesCount: yesCount,
+						level:    LEVEL_LABELS[level]
+					};
+				});
+
+				const nonceField = document.getElementById('quiz_nonce_field');
+				const data = {
+					action:   'save_quiz_results',
+					nonce:    nonceField ? nonceField.value : '',
+					sections: JSON.stringify(sections),
+					email:    email
+				};
+
+				fetch('<?php echo admin_url('admin-ajax.php'); ?>', {
+					method:  'POST',
+					headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+					body:    new URLSearchParams(data)
+				})
+					.then(r => r.json())
+					.then(result => {
+					if (result.success) {
+						let msg = result.data.message;
+						if (result.data.email_sent) msg += '\nEmail sent to: ' + email;
+						alert(msg);
+					} else {
+						alert('Error: ' + (result.data?.message || 'Something went wrong'));
+										   }
+										   })
+										   .catch(err => {
+										   console.error(err);
+										   alert('Network error – please try again');
+										   });
+										   };
+
+										   // ── FAQ Toggle ──
+										   window.toggleFaq = function(el) {
+										   const answer = el.nextElementSibling;
+										   const isOpen = answer.classList.contains('open');
+										   document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+										   document.querySelectorAll('.faq-question').forEach(q => q.classList.remove('open'));
+										   if (!isOpen) {
+										   answer.classList.add('open');
+										   el.classList.add('open');
+										   }
+										   };
+
+										   // ════════════════════════════════════════════════════════════
+										   // INIT
+										   // ════════════════════════════════════════════════════════════
+										   render();
+		</script>
+
+		<?php wp_footer(); ?>
+	</body>
+</html>

@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SquishPix – Free Image Compression & Conversion Tool</title>
+<meta name="description" content="Compress and convert images online for free. Reduce JPG, PNG, WEBP, GIF, BMP file sizes with no quality loss. Fast, secure, and mobile-friendly.">
+<meta name="keywords" content="image compression, compress image online, reduce image size, convert image format, JPG to PNG, PNG to WEBP, free image compressor">
+<meta property="og:title" content="SquishPix – Free Image Compression & Conversion">
+<meta property="og:description" content="Compress images online for free. Fast, secure, and no quality loss.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://squishpix.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3ef;
+    --surface: #ffffff;
+    --surface2: #f0ede8;
+    --border: #e2ddd6;
+    --text: #1a1814;
+    --text2: #6b6560;
+    --accent: #e85d2f;
+    --accent2: #f5a623;
+    --accent-dark: #c44a20;
+    --success: #2d9b6f;
+    --radius: 16px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 48px rgba(0,0,0,0.12);
+  }
+  [data-theme="dark"] {
+    --bg: #111008;
+    --surface: #1c1a14;
+    --surface2: #252218;
+    --border: #332f22;
+    --text: #f0ece3;
+    --text2: #9a9282;
+    --accent: #f0713f;
+    --accent2: #f5a623;
+    --accent-dark: #e85d2f;
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+    --shadow-lg: 0 12px 48px rgba(0,0,0,0.5);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 22px;
+    color: var(--text); text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links {
+    display: flex; align-items: center; gap: 4px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text2); text-decoration: none;
+    font-size: 14px; font-weight: 500;
+    padding: 6px 12px; border-radius: 8px;
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--surface2); }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .theme-btn {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 7px 10px; cursor: pointer;
+    color: var(--text); font-size: 16px; transition: all 0.2s;
+  }
+  .theme-btn:hover { background: var(--border); }
+  .hamburger { display: none; background: none; border: none; color: var(--text); font-size: 22px; cursor: pointer; }
+  .mobile-menu {
+    display: none; position: fixed; top: 60px; left: 0; right: 0;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 12px 16px; z-index: 99; flex-direction: column; gap: 4px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: var(--text2); text-decoration: none; padding: 10px 12px; border-radius: 8px; font-weight: 500; }
+  .mobile-menu a:hover { background: var(--surface2); color: var(--text); }
+
+  /* AD BANNER */
+  .ad-banner {
+    background: var(--surface2); border: 1px dashed var(--border);
+    text-align: center; padding: 14px; color: var(--text2);
+    font-size: 13px; margin: 0;
+  }
+  .ad-banner small { display: block; opacity: 0.6; font-size: 11px; }
+
+  /* PAGE SECTIONS */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero {
+    padding: 64px 24px 48px;
+    text-align: center;
+    max-width: 760px; margin: 0 auto;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 100px; padding: 5px 14px;
+    font-size: 13px; font-weight: 500; color: var(--text2);
+    margin-bottom: 20px;
+  }
+  .hero-badge span { color: var(--accent); font-size: 16px; }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 800; line-height: 1.1;
+    margin-bottom: 16px; letter-spacing: -1px;
+  }
+  h1 em { color: var(--accent); font-style: normal; }
+  .hero p { color: var(--text2); font-size: 17px; max-width: 520px; margin: 0 auto 32px; }
+  .hero-stats {
+    display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+    margin-top: 40px;
+  }
+  .stat { text-align: center; }
+  .stat strong { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--accent); display: block; }
+  .stat span { font-size: 13px; color: var(--text2); }
+
+  /* FORMAT PILLS */
+  .format-pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 32px; }
+  .pill {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 100px; padding: 5px 14px; font-size: 13px; font-weight: 600;
+    color: var(--text2); letter-spacing: 0.5px;
+  }
+
+  /* UPLOAD ZONE */
+  .upload-section { max-width: 860px; margin: 0 auto; padding: 0 24px 40px; }
+  .upload-zone {
+    background: var(--surface);
+    border: 2px dashed var(--border);
+    border-radius: 24px;
+    padding: 60px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .upload-zone::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 70%);
+    pointer-events: none;
+  }
+  .upload-zone:hover, .upload-zone.dragging {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 3%, var(--surface));
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+  .upload-icon {
+    width: 72px; height: 72px;
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface2));
+    border-radius: 20px; display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px; font-size: 32px;
+  }
+  .upload-zone h2 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+  .upload-zone p { color: var(--text2); margin-bottom: 20px; }
+  .upload-btn {
+    background: var(--accent); color: white;
+    border: none; border-radius: 12px; padding: 12px 28px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s; display: inline-block;
+  }
+  .upload-btn:hover { background: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 40%, transparent); }
+  .upload-hint { font-size: 12px; color: var(--text2); margin-top: 12px; }
+  #file-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+  /* SETTINGS PANEL */
+  .settings-panel {
+    background: var(--surface); border-radius: 20px; border: 1px solid var(--border);
+    padding: 24px; margin-top: 20px; display: none;
+  }
+  .settings-panel.visible { display: block; }
+  .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 600px) { .settings-grid { grid-template-columns: 1fr; } }
+  .setting-group label { font-size: 13px; font-weight: 600; color: var(--text2); display: block; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .mode-tabs { display: flex; background: var(--surface2); border-radius: 10px; padding: 4px; gap: 4px; }
+  .mode-tab {
+    flex: 1; padding: 7px 10px; border-radius: 7px; border: none;
+    background: transparent; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500; color: var(--text2); transition: all 0.2s;
+  }
+  .mode-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+
+  .target-size-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .size-chip {
+    padding: 6px 14px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface2); cursor: pointer; font-size: 13px; font-weight: 500;
+    color: var(--text2); transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .size-chip:hover, .size-chip.active { background: var(--accent); color: white; border-color: var(--accent); }
+  .custom-size-input {
+    display: flex; align-items: center; gap: 6px; flex: 1; min-width: 120px;
+  }
+  .custom-size-input input {
+    width: 80px; padding: 6px 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface2);
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 13px;
+  }
+  .custom-size-input input:focus { outline: none; border-color: var(--accent); }
+  .custom-size-input span { font-size: 13px; color: var(--text2); }
+
+  .slider-wrap { display: flex; align-items: center; gap: 12px; }
+  input[type=range] {
+    flex: 1; appearance: none; height: 5px;
+    background: var(--surface2); border-radius: 99px; outline: none;
+    cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    appearance: none; width: 18px; height: 18px;
+    border-radius: 50%; background: var(--accent); cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .slider-val {
+    background: var(--accent); color: white;
+    border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 700;
+    min-width: 36px; text-align: center;
+  }
+
+  select {
+    width: 100%; padding: 8px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface2);
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px;
+    cursor: pointer;
+  }
+  select:focus { outline: none; border-color: var(--accent); }
+
+  .process-btn {
+    width: 100%; margin-top: 20px;
+    background: var(--accent); color: white;
+    border: none; border-radius: 14px; padding: 15px;
+    font-size: 16px; font-weight: 700; cursor: pointer;
+    font-family: 'Syne', sans-serif; letter-spacing: 0.3px;
+    transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .process-btn:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 6px 24px color-mix(in srgb, var(--accent) 40%, transparent); }
+  .process-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* PROGRESS */
+  .progress-wrap { margin-top: 16px; display: none; }
+  .progress-wrap.visible { display: block; }
+  .progress-bar-outer {
+    height: 8px; background: var(--surface2); border-radius: 99px; overflow: hidden;
+  }
+  .progress-bar-inner {
+    height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px; width: 0%; transition: width 0.3s;
+  }
+  .progress-label { font-size: 13px; color: var(--text2); margin-top: 6px; display: flex; justify-content: space-between; }
+
+  /* RESULTS */
+  .results-section { max-width: 860px; margin: 0 auto; padding: 0 24px 60px; display: none; }
+  .results-section.visible { display: block; }
+  .results-header {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
+  }
+  .results-header h3 { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; }
+  .batch-actions { display: flex; gap: 10px; }
+  .btn-outline {
+    padding: 8px 18px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--surface2); border-color: var(--accent); }
+  .btn-primary {
+    padding: 8px 18px; border-radius: 10px; border: none;
+    background: var(--accent); color: white; font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent-dark); }
+
+  .result-cards { display: flex; flex-direction: column; gap: 16px; }
+  .result-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; overflow: hidden;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .result-card-header {
+    padding: 16px 20px; display: flex; align-items: center; gap: 12px;
+    cursor: pointer; user-select: none;
+  }
+  .result-thumb { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: var(--surface2); flex-shrink: 0; }
+  .result-info { flex: 1; min-width: 0; }
+  .result-name { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .result-meta { font-size: 12px; color: var(--text2); margin-top: 2px; }
+  .result-badges { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+  }
+  .badge-green { background: color-mix(in srgb, var(--success) 12%, transparent); color: var(--success); }
+  .badge-blue { background: color-mix(in srgb, #3b82f6 12%, transparent); color: #3b82f6; }
+  .result-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface2);
+    cursor: pointer; color: var(--text); font-size: 16px;
+    display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+  }
+  .icon-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+  .download-btn {
+    padding: 8px 16px; background: var(--accent); color: white;
+    border: none; border-radius: 10px; font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .download-btn:hover { background: var(--accent-dark); }
+
+  .result-preview {
+    display: none; padding: 16px 20px;
+    border-top: 1px solid var(--border); gap: 16px;
+  }
+  .result-preview.open { display: flex; }
+  .preview-side { flex: 1; min-width: 0; }
+  .preview-label { font-size: 12px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .preview-img { width: 100%; border-radius: 10px; object-fit: contain; max-height: 200px; background: var(--surface2); }
+  .preview-size { font-size: 13px; margin-top: 6px; }
+  .savings-banner {
+    background: color-mix(in srgb, var(--success) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--success) 25%, transparent);
+    border-radius: 10px; padding: 10px 14px; text-align: center;
+    font-size: 13px; color: var(--success); font-weight: 600;
+    margin-top: 12px;
+  }
+  @media (max-width: 580px) { .result-preview.open { flex-direction: column; } }
+
+  /* FEATURES SECTION */
+  .features { background: var(--surface); border-top: 1px solid var(--border); padding: 64px 24px; }
+  .features-inner { max-width: 1000px; margin: 0 auto; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(24px, 4vw, 36px); font-weight: 800; text-align: center; margin-bottom: 8px; }
+  .section-sub { text-align: center; color: var(--text2); margin-bottom: 48px; font-size: 16px; }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .feature-card {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 18px; padding: 24px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .feature-icon { font-size: 28px; margin-bottom: 12px; }
+  .feature-card h4 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .feature-card p { font-size: 13px; color: var(--text2); line-height: 1.5; }
+
+  /* HOW IT WORKS */
+  .how-section { padding: 64px 24px; max-width: 1000px; margin: 0 auto; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 48px; }
+  .step { text-align: center; padding: 24px; }
+  .step-num {
+    width: 48px; height: 48px; background: var(--accent); color: white;
+    border-radius: 14px; display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px;
+    margin: 0 auto 16px;
+  }
+  .step h4 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .step p { font-size: 13px; color: var(--text2); }
+
+  /* PAGE: CONVERT */
+  .convert-page { max-width: 860px; margin: 0 auto; padding: 48px 24px; }
+  .convert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .convert-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px; text-align: center; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .convert-card:hover, .convert-card.selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 5%, var(--surface)); }
+  .convert-card .from-to { font-size: 20px; font-weight: 800; font-family: 'Syne', sans-serif; margin-bottom: 4px; }
+  .convert-card .arrow { color: var(--accent); }
+  .convert-card p { font-size: 12px; color: var(--text2); }
+
+  /* PRIVACY PAGE */
+  .policy-page { max-width: 760px; margin: 0 auto; padding: 48px 24px; }
+  .policy-page h1 { font-size: 32px; margin-bottom: 24px; }
+  .policy-page h2 { font-size: 20px; margin: 32px 0 12px; }
+  .policy-page p, .policy-page li { color: var(--text2); line-height: 1.8; margin-bottom: 12px; }
+  .policy-page ul { padding-left: 20px; }
+
+  /* CONTACT PAGE */
+  .contact-page { max-width: 600px; margin: 0 auto; padding: 48px 24px; }
+  .form-field { margin-bottom: 16px; }
+  .form-field label { display: block; font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .form-field input, .form-field textarea, .form-field select {
+    width: 100%; padding: 10px 14px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface2);
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px;
+  }
+  .form-field input:focus, .form-field textarea:focus { outline: none; border-color: var(--accent); }
+  .form-field textarea { min-height: 120px; resize: vertical; }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 40px 24px 24px;
+  }
+  .footer-inner { max-width: 1000px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 32px; }
+  @media (max-width: 700px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  .footer-brand p { color: var(--text2); font-size: 13px; margin-top: 10px; line-height: 1.6; max-width: 280px; }
+  .footer-col h5 { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 14px; color: var(--text2); }
+  .footer-col a { display: block; color: var(--text2); text-decoration: none; font-size: 14px; margin-bottom: 8px; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom p { font-size: 13px; color: var(--text2); }
+
+  /* AD SIDE */
+  .ad-side { background: var(--surface2); border: 1px dashed var(--border); border-radius: 12px; padding: 16px; text-align: center; color: var(--text2); font-size: 12px; margin: 16px 0; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--text); color: var(--bg);
+    padding: 12px 20px; border-radius: 12px; font-size: 14px; font-weight: 500;
+    box-shadow: var(--shadow-lg); z-index: 999; transition: transform 0.3s; pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* BATCH FILE LIST */
+  .file-queue { margin-top: 12px; display: none; }
+  .file-queue.visible { display: block; }
+  .file-list { display: flex; flex-direction: column; gap: 6px; max-height: 200px; overflow-y: auto; }
+  .file-item {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface2); border-radius: 10px; padding: 8px 12px;
+  }
+  .file-item-icon { font-size: 18px; }
+  .file-item-name { flex: 1; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .file-item-size { font-size: 12px; color: var(--text2); flex-shrink: 0; }
+  .file-item-remove { background: none; border: none; cursor: pointer; color: var(--text2); font-size: 16px; padding: 2px 4px; border-radius: 6px; }
+  .file-item-remove:hover { color: var(--accent); background: var(--surface); }
+  .file-queue-header { font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .clear-all-btn { font-size: 12px; color: var(--accent); background: none; border: none; cursor: pointer; font-family: 'DM Sans'; font-weight: 500; }
+
+  /* SECURITY NOTE */
+  .security-note {
+    background: color-mix(in srgb, var(--success) 8%, var(--surface2));
+    border: 1px solid color-mix(in srgb, var(--success) 25%, transparent);
+    border-radius: 12px; padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px; margin-top: 16px;
+    font-size: 13px; color: var(--text2);
+  }
+  .security-note .icon { font-size: 18px; flex-shrink: 0; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+    .hero { padding: 40px 24px 32px; }
+    h1 { letter-spacing: -0.5px; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP AD BANNER -->
+<div class="ad-banner">
+  <!-- Google AdSense Banner 728x90 -->
+  <div style="min-height:60px;display:flex;align-items:center;justify-content:center;">
+    📢 Advertisement Space – 728×90 Leaderboard
+  </div>
+  <small>Advertisement</small>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo" onclick="navigate('home')">Squish<span>Pix</span></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="navigate('home')" class="active" id="nav-home">Home</a></li>
+    <li><a href="#" onclick="navigate('compress')" id="nav-compress">Compress Image</a></li>
+    <li><a href="#" onclick="navigate('convert')" id="nav-convert">Convert Image</a></li>
+    <li><a href="#" onclick="navigate('privacy')" id="nav-privacy">Privacy Policy</a></li>
+    <li><a href="#" onclick="navigate('contact')" id="nav-contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" onclick="toggleTheme()" title="Toggle dark mode" id="theme-btn">🌙</button>
+    <button class="hamburger" onclick="toggleMenu()" id="hamburger">☰</button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#" onclick="navigate('home');toggleMenu()">🏠 Home</a>
+  <a href="#" onclick="navigate('compress');toggleMenu()">🗜️ Compress Image</a>
+  <a href="#" onclick="navigate('convert');toggleMenu()">🔄 Convert Image</a>
+  <a href="#" onclick="navigate('privacy');toggleMenu()">🔒 Privacy Policy</a>
+  <a href="#" onclick="navigate('contact');toggleMenu()">✉️ Contact</a>
+</div>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-badge"><span>⚡</span> 100% Free & Secure – No Upload Limits</div>
+    <h1>Compress Images<br><em>Without Losing Quality</em></h1>
+    <p>Shrink JPG, PNG, WEBP, GIF, and BMP files instantly in your browser. Fast, private, and completely free.</p>
+    <div class="format-pills">
+      <span class="pill">JPG</span><span class="pill">JPEG</span><span class="pill">PNG</span>
+      <span class="pill">WEBP</span><span class="pill">GIF</span><span class="pill">BMP</span>
+    </div>
+  </section>
+
+  <div class="upload-section">
+    <!-- AD SIDE RECTANGLE -->
+    <div class="ad-side">📢 300×250 Ad Space – Google AdSense Rectangle</div>
+
+    <div class="upload-zone" id="upload-zone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+      <input type="file" id="file-input" accept="image/*" multiple onchange="handleFiles(this.files)">
+      <div class="upload-icon">🖼️</div>
+      <h2>Drop Images Here</h2>
+      <p>Drag & drop or click to upload your images</p>
+      <button class="upload-btn" onclick="document.getElementById('file-input').click()">Browse Files</button>
+      <p class="upload-hint">Supports JPG, PNG, WEBP, GIF, BMP • Max 10 files at once</p>
+    </div>
+
+    <div class="file-queue" id="file-queue">
+      <div class="file-queue-header">
+        <span id="file-count">0 files selected</span>
+        <button class="clear-all-btn" onclick="clearFiles()">Clear All</button>
+      </div>
+      <div class="file-list" id="file-list"></div>
+    </div>
+
+    <div class="settings-panel" id="settings-panel">
+      <div class="settings-grid">
+        <div class="setting-group">
+          <label>Compression Mode</label>
+          <div class="mode-tabs">
+            <button class="mode-tab active" onclick="setMode('quality',this)">Quality</button>
+            <button class="mode-tab" onclick="setMode('target',this)">Target Size</button>
+            <button class="mode-tab" onclick="setMode('convert',this)">Convert</button>
+          </div>
+        </div>
+        <div class="setting-group" id="quality-group">
+          <label>Quality Level <span id="quality-label">80</span>%</label>
+          <div class="slider-wrap">
+            <input type="range" id="quality-slider" min="10" max="100" value="80" oninput="updateQuality(this.value)">
+            <span class="slider-val" id="quality-val">80</span>
+          </div>
+        </div>
+        <div class="setting-group" id="target-group" style="display:none">
+          <label>Target File Size</label>
+          <div class="target-size-group">
+            <button class="size-chip" onclick="selectSize(50,this)">50KB</button>
+            <button class="size-chip" onclick="selectSize(100,this)">100KB</button>
+            <button class="size-chip active" onclick="selectSize(200,this)">200KB</button>
+            <button class="size-chip" onclick="selectSize(500,this)">500KB</button>
+            <div class="custom-size-input">
+              <input type="number" id="custom-size" placeholder="Custom" min="1" max="10000" oninput="selectSize(this.value, null)">
+              <span>KB</span>
+            </div>
+          </div>
+        </div>
+        <div class="setting-group">
+          <label>Output Format</label>
+          <select id="output-format">
+            <option value="original">Keep Original Format</option>
+            <option value="jpeg">Convert to JPEG</option>
+            <option value="png">Convert to PNG</option>
+            <option value="webp">Convert to WEBP</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="security-note">
+        <span class="icon">🔒</span>
+        <span>Your images are processed <strong>locally in your browser</strong> — they are never uploaded to any server.</span>
+      </div>
+
+      <button class="process-btn" id="process-btn" onclick="processImages()">
+        <span>⚡</span> Compress Images
+      </button>
+
+      <div class="progress-wrap" id="progress-wrap">
+        <div class="progress-bar-outer">
+          <div class="progress-bar-inner" id="progress-bar"></div>
+        </div>
+        <div class="progress-label">
+          <span id="progress-text">Processing...</span>
+          <span id="progress-pct">0%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results-section" id="results-section">
+    <div class="results-header">
+      <h3>✅ Compressed Results</h3>
+      <div class="batch-actions">
+        <button class="btn-outline" onclick="addMoreFiles()">+ Add More</button>
+        <button class="btn-primary" onclick="downloadAll()" id="download-all-btn">⬇️ Download All</button>
+      </div>
+    </div>
+    <div class="result-cards" id="result-cards"></div>
+
+    <div class="ad-side" style="margin-top:24px;">📢 728×90 Ad Space – After Results</div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features">
+    <div class="features-inner">
+      <h2 class="section-title">Why Choose SquishPix?</h2>
+      <p class="section-sub">Professional image compression, right in your browser.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h4>100% Private</h4>
+          <p>All processing happens in your browser. Images never leave your device.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h4>Lightning Fast</h4>
+          <p>Powered by modern browser APIs for instant compression results.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔄</div>
+          <h4>Format Conversion</h4>
+          <p>Convert between JPG, PNG, WEBP, GIF and BMP seamlessly.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📦</div>
+          <h4>Batch Processing</h4>
+          <p>Compress up to 10 images simultaneously to save time.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h4>Target File Size</h4>
+          <p>Set an exact target size like 100KB and we'll auto-find the best quality.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h4>Mobile Friendly</h4>
+          <p>Works perfectly on phones, tablets, and desktops alike.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="how-section">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">Three simple steps to smaller images.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Upload Image</h4>
+        <p>Drag & drop or click to select images from your device.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Choose Settings</h4>
+        <p>Pick your quality level, target size, or output format.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Download</h4>
+        <p>Click compress and download your optimized images instantly.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COMPRESS PAGE ===== -->
+<div id="page-compress" class="page">
+  <div style="max-width:860px;margin:0 auto;padding:48px 24px;">
+    <h1 style="font-family:'Syne',sans-serif;font-size:36px;font-weight:800;margin-bottom:8px;">Compress Images</h1>
+    <p style="color:var(--text2);margin-bottom:32px;">Reduce your image file sizes while maintaining visual quality.</p>
+    <div class="ad-side">📢 728×90 Ad Space – Compress Page Top</div>
+    <div class="upload-zone" style="margin-top:16px;" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+      <input type="file" id="file-input-2" accept="image/*" multiple onchange="handleFiles(this.files)">
+      <div class="upload-icon">🗜️</div>
+      <h2>Upload Images to Compress</h2>
+      <p>Supports JPG, PNG, WEBP, GIF, BMP</p>
+      <button class="upload-btn" onclick="document.getElementById('file-input-2').click()">Select Images</button>
+    </div>
+    <p style="text-align:center;margin-top:16px;color:var(--text2);font-size:14px;">After uploading, configure settings on the <a href="#" onclick="navigate('home')" style="color:var(--accent)">Home page</a>.</p>
+  </div>
+</div>
+
+<!-- ===== CONVERT PAGE ===== -->
+<div id="page-convert" class="page">
+  <div class="convert-page">
+    <h1 style="font-family:'Syne',sans-serif;font-size:36px;font-weight:800;margin-bottom:8px;">Convert Image Format</h1>
+    <p style="color:var(--text2);margin-bottom:32px;">Convert between popular image formats with one click.</p>
+    <div class="ad-side">📢 728×90 Ad Space – Convert Page</div>
+    <h3 style="font-family:'Syne',sans-serif;font-size:18px;margin:24px 0 16px;">Popular Conversions</h3>
+    <div class="convert-grid">
+      <div class="convert-card" onclick="startConvert('jpeg','png',this)">
+        <div class="from-to">JPG <span class="arrow">→</span> PNG</div>
+        <p>Convert JPEG to lossless PNG</p>
+      </div>
+      <div class="convert-card" onclick="startConvert('png','jpeg',this)">
+        <div class="from-to">PNG <span class="arrow">→</span> JPG</div>
+        <p>Convert PNG to JPEG format</p>
+      </div>
+      <div class="convert-card" onclick="startConvert('jpeg','webp',this)">
+        <div class="from-to">JPG <span class="arrow">→</span> WEBP</div>
+        <p>Convert to modern WEBP format</p>
+      </div>
+      <div class="convert-card" onclick="startConvert('webp','jpeg',this)">
+        <div class="from-to">WEBP <span class="arrow">→</span> JPG</div>
+        <p>Convert WEBP to JPEG format</p>
+      </div>
+      <div class="convert-card" onclick="startConvert('png','webp',this)">
+        <div class="from-to">PNG <span class="arrow">→</span> WEBP</div>
+        <p>Reduce PNG size with WEBP</p>
+      </div>
+      <div class="convert-card" onclick="startConvert('webp','png',this)">
+        <div class="from-to">WEBP <span class="arrow">→</span> PNG</div>
+        <p>Convert WEBP to PNG format</p>
+      </div>
+    </div>
+    <div style="margin-top:24px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;">
+      <h4 style="font-family:'Syne',sans-serif;margin-bottom:16px;">Custom Conversion</h4>
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-bottom:16px;">
+        <div class="setting-group">
+          <label>From Format</label>
+          <select id="conv-from">
+            <option value="">Any format</option>
+            <option value="jpeg">JPEG / JPG</option>
+            <option value="png">PNG</option>
+            <option value="webp">WEBP</option>
+            <option value="gif">GIF</option>
+            <option value="bmp">BMP</option>
+          </select>
+        </div>
+        <div style="text-align:center;font-size:24px;color:var(--accent);margin-top:20px;">→</div>
+        <div class="setting-group">
+          <label>To Format</label>
+          <select id="conv-to">
+            <option value="jpeg">JPEG / JPG</option>
+            <option value="png">PNG</option>
+            <option value="webp">WEBP</option>
+          </select>
+        </div>
+      </div>
+      <button class="process-btn" onclick="navigate('home');setTimeout(()=>document.getElementById('file-input').click(),200)">
+        <span>🔄</span> Upload & Convert
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PRIVACY PAGE ===== -->
+<div id="page-privacy" class="page">
+  <div class="policy-page">
+    <h1>Privacy Policy</h1>
+    <p><em>Last updated: March 2025</em></p>
+    <p>At SquishPix, your privacy is our top priority. This Privacy Policy explains how we handle your information when you use our image compression and conversion tool.</p>
+    <h2>🔒 Local Processing</h2>
+    <p>All image processing on SquishPix is performed entirely within your web browser using JavaScript Canvas APIs. <strong>Your images are never uploaded to our servers.</strong> They never leave your device.</p>
+    <h2>📊 Data We Collect</h2>
+    <p>We collect minimal data to improve our service:</p>
+    <ul>
+      <li>Anonymous usage statistics (page views, feature usage)</li>
+      <li>Browser type and version for compatibility</li>
+      <li>General geographic region (country level only)</li>
+      <li>Contact form submissions (email and message only)</li>
+    </ul>
+    <h2>🍪 Cookies & Advertising</h2>
+    <p>We use Google AdSense to display advertisements. AdSense may use cookies to show personalized ads based on your browsing history. You can opt out of personalized ads via <a href="https://adssettings.google.com" target="_blank" rel="noopener" style="color:var(--accent)">Google Ad Settings</a>.</p>
+    <p>We use Google Analytics to understand how visitors use our site. Analytics data is anonymized and aggregated.</p>
+    <h2>🛡️ Data Security</h2>
+    <p>Since we never receive your images, there is no risk of image data breach. Contact form submissions are transmitted over HTTPS and stored securely.</p>
+    <h2>👤 Your Rights</h2>
+    <p>You have the right to request deletion of any personal data we hold (contact form submissions). Email us at privacy@squishpix.com to exercise these rights.</p>
+    <h2>📬 Contact</h2>
+    <p>For privacy concerns, contact us at <strong>privacy@squishpix.com</strong></p>
+  </div>
+</div>
+
+<!-- ===== CONTACT PAGE ===== -->
+<div id="page-contact" class="page">
+  <div class="contact-page">
+    <h1 style="font-family:'Syne',sans-serif;font-size:36px;font-weight:800;margin-bottom:8px;">Contact Us</h1>
+    <p style="color:var(--text2);margin-bottom:32px;">Have a question, suggestion, or bug to report? We'd love to hear from you.</p>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px;">
+      <div class="form-field">
+        <label>Your Name</label>
+        <input type="text" placeholder="John Doe">
+      </div>
+      <div class="form-field">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@example.com">
+      </div>
+      <div class="form-field">
+        <label>Subject</label>
+        <select>
+          <option>General Question</option>
+          <option>Bug Report</option>
+          <option>Feature Request</option>
+          <option>Advertising Inquiry</option>
+          <option>Privacy Concern</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Message</label>
+        <textarea placeholder="Tell us how we can help..."></textarea>
+      </div>
+      <button class="process-btn" onclick="handleContact()"><span>✉️</span> Send Message</button>
+    </div>
+    <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:8px;">📧</div>
+        <div style="font-size:13px;color:var(--text2);">Email</div>
+        <div style="font-size:14px;font-weight:600;margin-top:4px;">hello@squishpix.com</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:8px;">⚡</div>
+        <div style="font-size:13px;color:var(--text2);">Response Time</div>
+        <div style="font-size:14px;font-weight:600;margin-top:4px;">Within 24 hours</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <!-- AD BANNER FOOTER -->
+    <div class="ad-side" style="margin-bottom:32px;">📢 728×90 Ad Space – Footer Banner</div>
+
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" onclick="navigate('home')">Squish<span>Pix</span></a>
+        <p>Free online image compression and conversion tool. Fast, secure, and privacy-first processing in your browser.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Tools</h5>
+        <a href="#" onclick="navigate('home')">Compress Image</a>
+        <a href="#" onclick="navigate('convert')">Convert Image</a>
+        <a href="#" onclick="navigate('home');setMode('target',null)">Resize to KB</a>
+        <a href="#" onclick="navigate('home')">Batch Compress</a>
+      </div>
+      <div class="footer-col">
+        <h5>Formats</h5>
+        <a href="#">JPG Compressor</a>
+        <a href="#">PNG Compressor</a>
+        <a href="#">WEBP Converter</a>
+        <a href="#">GIF Compressor</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#" onclick="navigate('privacy')">Privacy Policy</a>
+        <a href="#" onclick="navigate('contact')">Contact Us</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 SquishPix. All rights reserved.</p>
+      <p>🔒 Images processed locally – never uploaded to servers</p>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== STATE ====================
+let files = [];
+let results = [];
+let compressionMode = 'quality';
+let targetSizeKB = 200;
+let isDark = false;
+
+// ==================== NAVIGATION ====================
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + page);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ==================== THEME ====================
+function toggleTheme() {
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
+  document.getElementById('theme-btn').textContent = isDark ? '☀️' : '🌙';
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+}
+(function() {
+  const saved = localStorage.getItem('theme');
+  if (saved === 'dark') { isDark = true; document.documentElement.setAttribute('data-theme','dark'); document.getElementById('theme-btn').textContent='☀️'; }
+})();
+
+// ==================== MOBILE MENU ====================
+function toggleMenu() {
+  const m = document.getElementById('mobile-menu');
+  m.classList.toggle('open');
+  document.getElementById('hamburger').textContent = m.classList.contains('open') ? '✕' : '☰';
+}
+
+// ==================== DRAG & DROP ====================
+function handleDragOver(e) {
+  e.preventDefault();
+  document.getElementById('upload-zone').classList.add('dragging');
+}
+function handleDragLeave() {
+  document.getElementById('upload-zone').classList.remove('dragging');
+}
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('upload-zone').classList.remove('dragging');
+  handleFiles(e.dataTransfer.files);
+}
+
+// ==================== FILE HANDLING ====================
+function handleFiles(fileList) {
+  const allowed = ['image/jpeg','image/jpg','image/png','image/webp','image/gif','image/bmp'];
+  const newFiles = Array.from(fileList).filter(f => allowed.includes(f.type));
+  if (newFiles.length === 0) { showToast('⚠️ Please select valid image files'); return; }
+  files = [...files, ...newFiles].slice(0, 10);
+  renderFileQueue();
+  document.getElementById('settings-panel').classList.add('visible');
+  document.getElementById('results-section').classList.remove('visible');
+  results = [];
+  navigate('home');
+}
+
+function renderFileQueue() {
+  const queue = document.getElementById('file-queue');
+  const list = document.getElementById('file-list');
+  const count = document.getElementById('file-count');
+  queue.classList.add('visible');
+  count.textContent = files.length + ' file' + (files.length !== 1 ? 's' : '') + ' selected';
+  list.innerHTML = files.map((f, i) => `
+    <div class="file-item">
+      <span class="file-item-icon">${getFileIcon(f.type)}</span>
+      <span class="file-item-name">${f.name}</span>
+      <span class="file-item-size">${formatSize(f.size)}</span>
+      <button class="file-item-remove" onclick="removeFile(${i})">✕</button>
+    </div>
+  `).join('');
+}
+
+function removeFile(i) {
+  files.splice(i, 1);
+  if (files.length === 0) { clearFiles(); return; }
+  renderFileQueue();
+}
+
+function clearFiles() {
+  files = [];
+  document.getElementById('file-queue').classList.remove('visible');
+  document.getElementById('settings-panel').classList.remove('visible');
+  document.getElementById('file-input').value = '';
+}
+
+function addMoreFiles() {
+  document.getElementById('file-input').click();
+}
+
+function getFileIcon(type) {
+  if (type.includes('jpeg')) return '🟨';
+  if (type.includes('png')) return '🟦';
+  if (type.includes('webp')) return '🟩';
+  if (type.includes('gif')) return '🎞️';
+  return '🖼️';
+}
+
+// ==================== SETTINGS ====================
+function setMode(mode, btn) {
+  compressionMode = mode;
+  if (btn) {
+    document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  document.getElementById('quality-group').style.display = mode === 'quality' ? '' : 'none';
+  document.getElementById('target-group').style.display = mode === 'target' ? '' : 'none';
+  const procBtn = document.getElementById('process-btn');
+  procBtn.innerHTML = mode === 'convert'
+    ? '<span>🔄</span> Convert Images'
+    : mode === 'target'
+    ? '<span>🎯</span> Compress to Target Size'
+    : '<span>⚡</span> Compress Images';
+}
+
+function updateQuality(val) {
+  document.getElementById('quality-label').textContent = val;
+  document.getElementById('quality-val').textContent = val;
+}
+
+function selectSize(kb, btn) {
+  targetSizeKB = parseInt(kb) || 200;
+  if (btn) {
+    document.querySelectorAll('.size-chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+  }
+}
+
+// ==================== COMPRESSION ====================
+async function processImages() {
+  if (files.length === 0) { showToast('⚠️ Please upload images first'); return; }
+
+  const btn = document.getElementById('process-btn');
+  btn.disabled = true;
+  const progressWrap = document.getElementById('progress-wrap');
+  progressWrap.classList.add('visible');
+  results = [];
+
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    const pct = Math.round(((i) / files.length) * 100);
+    updateProgress(pct, `Processing ${file.name}...`);
+
+    await new Promise(r => setTimeout(r, 20)); // allow UI update
+
+    try {
+      const result = await compressImage(file);
+      results.push(result);
+    } catch(e) {
+      console.error(e);
+      results.push({ file, error: e.message });
+    }
+
+    updateProgress(Math.round(((i + 1) / files.length) * 100), `Processed ${i + 1} of ${files.length}`);
+  }
+
+  updateProgress(100, 'Done!');
+  setTimeout(() => {
+    progressWrap.classList.remove('visible');
+    btn.disabled = false;
+    renderResults();
+  }, 600);
+}
+
+function updateProgress(pct, text) {
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = text;
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext('2d');
+
+        // White background for JPEG
+        const outFormat = document.getElementById('output-format').value;
+        const mimeType = outFormat === 'original'
+          ? (file.type === 'image/gif' || file.type === 'image/bmp' ? 'image/jpeg' : file.type)
+          : 'image/' + outFormat;
+
+        if (mimeType === 'image/jpeg') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        ctx.drawImage(img, 0, 0);
+
+        if (compressionMode === 'target') {
+          compressToTarget(canvas, mimeType, targetSizeKB * 1024, file, resolve);
+        } else {
+          const quality = parseInt(document.getElementById('quality-slider').value) / 100;
+          const dataUrl = canvas.toDataURL(mimeType, mimeType === 'image/png' ? undefined : quality);
+          resolve(buildResult(file, dataUrl, mimeType));
+        }
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function compressToTarget(canvas, mimeType, targetBytes, file, resolve) {
+  if (mimeType === 'image/png') {
+    // PNG is lossless — scale dimensions
+    let scale = 1;
+    let dataUrl = canvas.toDataURL('image/png');
+    let size = Math.round((dataUrl.length - 22) * 0.75);
+    if (size > targetBytes) {
+      scale = Math.sqrt(targetBytes / size);
+      const c2 = document.createElement('canvas');
+      c2.width = Math.max(1, Math.floor(canvas.width * scale));
+      c2.height = Math.max(1, Math.floor(canvas.height * scale));
+      c2.getContext('2d').drawImage(canvas, 0, 0, c2.width, c2.height);
+      dataUrl = c2.toDataURL('image/png');
+    }
+    resolve(buildResult(file, dataUrl, 'image/png'));
+    return;
+  }
+
+  // Binary search quality
+  let lo = 0.01, hi = 1.0, best = canvas.toDataURL(mimeType, 0.7);
+  for (let i = 0; i < 12; i++) {
+    const mid = (lo + hi) / 2;
+    const dataUrl = canvas.toDataURL(mimeType, mid);
+    const byteSize = Math.round((dataUrl.length - 22) * 0.75);
+    if (byteSize <= targetBytes) { best = dataUrl; lo = mid; }
+    else { hi = mid; }
+    if (hi - lo < 0.005) break;
+  }
+  resolve(buildResult(file, best, mimeType));
+}
+
+function buildResult(file, dataUrl, mimeType) {
+  const byteSize = Math.round((dataUrl.length - 22) * 0.75);
+  const ext = mimeType.split('/')[1].replace('jpeg','jpg');
+  const newName = file.name.replace(/\.[^.]+$/, '') + '.' + ext;
+  return {
+    file,
+    dataUrl,
+    mimeType,
+    originalSize: file.size,
+    compressedSize: byteSize,
+    originalDataUrl: null, // lazy load
+    newName
+  };
+}
+
+// ==================== RESULTS ====================
+function renderResults() {
+  const section = document.getElementById('results-section');
+  const cards = document.getElementById('result-cards');
+  section.classList.add('visible');
+
+  cards.innerHTML = results.map((r, i) => {
+    if (r.error) return `<div class="result-card" style="padding:16px 20px;color:var(--text2)">⚠️ Failed: ${r.file.name} — ${r.error}</div>`;
+    const savings = ((1 - r.compressedSize / r.originalSize) * 100).toFixed(1);
+    const saved = savings > 0;
+    return `
+    <div class="result-card" id="card-${i}">
+      <div class="result-card-header" onclick="togglePreview(${i})">
+        <img class="result-thumb" src="${r.dataUrl}" alt="${r.newName}">
+        <div class="result-info">
+          <div class="result-name">${r.newName}</div>
+          <div class="result-meta">${formatSize(r.originalSize)} → ${formatSize(r.compressedSize)}</div>
+          <div class="result-badges">
+            ${saved ? `<span class="badge badge-green">↓ ${savings}% smaller</span>` : `<span class="badge badge-blue">Converted</span>`}
+            <span class="badge" style="background:var(--surface2);color:var(--text2);">${r.mimeType.split('/')[1].toUpperCase()}</span>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button class="icon-btn" onclick="event.stopPropagation();togglePreview(${i})" title="Preview">👁️</button>
+          <button class="download-btn" onclick="event.stopPropagation();downloadResult(${i})">⬇️ Download</button>
+        </div>
+      </div>
+      <div class="result-preview" id="preview-${i}">
+        <div class="preview-side">
+          <div class="preview-label">Original</div>
+          <img class="preview-img" id="orig-img-${i}" src="" alt="Original">
+          <div class="preview-size">📁 ${formatSize(r.originalSize)}</div>
+        </div>
+        <div class="preview-side">
+          <div class="preview-label">Compressed</div>
+          <img class="preview-img" src="${r.dataUrl}" alt="Compressed">
+          <div class="preview-size">📦 ${formatSize(r.compressedSize)}</div>
+        </div>
+        ${saved ? `<div style="width:100%"><div class="savings-banner">🎉 Saved ${formatSize(r.originalSize - r.compressedSize)} (${savings}% reduction)</div></div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+
+  // Total saved
+  const totalOrig = results.reduce((s,r) => s + (r.originalSize||0), 0);
+  const totalComp = results.reduce((s,r) => s + (r.compressedSize||0), 0);
+  const totalSaved = totalOrig - totalComp;
+  if (totalSaved > 0 && results.length > 1) {
+    showToast(`✅ Total saved: ${formatSize(totalSaved)} across ${results.length} images!`);
+  } else if (results.length === 1 && results[0] && !results[0].error) {
+    const s = ((1 - results[0].compressedSize / results[0].originalSize) * 100).toFixed(1);
+    showToast(`✅ Compressed! Saved ${s}% (${formatSize(results[0].originalSize - results[0].compressedSize)})`);
+  }
+
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+let previewOpen = new Set();
+function togglePreview(i) {
+  const preview = document.getElementById('preview-' + i);
+  const r = results[i];
+  if (previewOpen.has(i)) {
+    preview.classList.remove('open');
+    previewOpen.delete(i);
+  } else {
+    // Load original lazily
+    if (r && !r.originalDataUrl) {
+      const reader = new FileReader();
+      reader.onload = e => { r.originalDataUrl = e.target.result; document.getElementById('orig-img-' + i).src = e.target.result; };
+      reader.readAsDataURL(r.file);
+    } else if (r) {
+      document.getElementById('orig-img-' + i).src = r.originalDataUrl;
+    }
+    preview.classList.add('open');
+    previewOpen.add(i);
+  }
+}
+
+function downloadResult(i) {
+  const r = results[i];
+  if (!r) return;
+  const a = document.createElement('a');
+  a.href = r.dataUrl;
+  a.download = r.newName;
+  a.click();
+}
+
+function downloadAll() {
+  results.forEach((r, i) => { if (!r.error) setTimeout(() => downloadResult(i), i * 200); });
+  showToast('⬇️ Downloading all files...');
+}
+
+// ==================== CONVERT PAGE ====================
+function startConvert(from, to, el) {
+  document.querySelectorAll('.convert-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('output-format').value = to;
+  navigate('home');
+  setMode('convert', document.querySelectorAll('.mode-tab')[2]);
+  setTimeout(() => document.getElementById('file-input').click(), 300);
+  showToast(`📁 Select ${from.toUpperCase()} files to convert to ${to.toUpperCase()}`);
+}
+
+// ==================== CONTACT ====================
+function handleContact() {
+  showToast('✉️ Message sent! We\'ll reply within 24 hours.');
+}
+
+// ==================== UTILITIES ====================
+function formatSize(bytes) {
+  if (!bytes) return '0 B';
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+}
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// Handle all nav links with event delegation
+document.querySelectorAll('.nav-links a, .mobile-menu a, .footer-col a, .nav-logo').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); });
+});
+</script>
+</body>
+</html>

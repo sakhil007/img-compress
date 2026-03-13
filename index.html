@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelKit – Free Online Image Tools | Compress, Convert, Resize & Crop</title>
+  <meta name="description" content="Free online image tools. Compress images to 20KB, 50KB, 100KB. Convert JPG to PNG, PNG to WebP. Resize and crop images instantly in your browser. No upload needed." />
+  <meta property="og:title" content="PixelKit – Free Online Image Tools" />
+  <meta property="og:description" content="Compress, convert, resize and crop images for free directly in your browser. Fast, private, no sign-up required." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pixelkit.tools/" />
+  <link rel="canonical" href="https://pixelkit.tools/" />
+
+  <!-- Schema.org WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PixelKit Image Tools",
+    "url": "https://pixelkit.tools/",
+    "description": "Free online image compression, conversion, resizing and cropping tools",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== VARIABLES ===== */
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --surface2: #1c1c28;
+      --border: #2a2a3a;
+      --accent: #7c6af5;
+      --accent2: #f5956a;
+      --accent3: #6af5c8;
+      --text: #e8e8f0;
+      --muted: #888899;
+      --danger: #f56a6a;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --shadow: 0 8px 40px rgba(0,0,0,0.5);
+    }
+    .light {
+      --bg: #f4f4fa;
+      --surface: #ffffff;
+      --surface2: #eeeef8;
+      --border: #d8d8e8;
+      --text: #1a1a2e;
+      --muted: #6666aa;
+      --shadow: 0 8px 40px rgba(0,0,0,0.12);
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { opacity: 0.8; }
+    button { cursor: pointer; font-family: var(--font-body); }
+    input, select { font-family: var(--font-body); }
+
+    /* ===== NAV ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+    .light nav { background: rgba(244,244,250,0.85); }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text);
+      background: var(--surface2);
+    }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .theme-toggle {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .theme-toggle:hover { background: var(--border); }
+    .hamburger { display: none; background: none; border: none; color: var(--text); font-size: 1.5rem; }
+
+    /* ===== AD PLACEHOLDER ===== */
+    .ad-banner {
+      background: var(--surface2);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .ad-header { height: 90px; margin: 12px auto; max-width: 728px; }
+    .ad-sidebar { height: 250px; width: 100%; }
+    .ad-footer { height: 90px; margin: 24px auto; max-width: 728px; }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 72px 24px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 400px;
+      background: radial-gradient(ellipse at center, rgba(124,106,245,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p {
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      max-width: 560px;
+      margin: 0 auto 36px;
+      line-height: 1.65;
+    }
+    .hero-badges {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .badge b { color: var(--accent3); }
+
+    /* ===== TOOL CARDS ===== */
+    .section { padding: 48px 24px; max-width: 1200px; margin: 0 auto; }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .section-sub { color: var(--muted); margin-bottom: 28px; font-size: 0.95rem; }
+    .tool-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .tool-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .tool-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .tool-card:hover::before { opacity: 1; }
+    .tc-compress::before { background: radial-gradient(circle at top left, rgba(124,106,245,0.12), transparent 60%); }
+    .tc-convert::before { background: radial-gradient(circle at top left, rgba(245,149,106,0.12), transparent 60%); }
+    .tc-resize::before { background: radial-gradient(circle at top left, rgba(106,245,200,0.12), transparent 60%); }
+    .tc-crop::before { background: radial-gradient(circle at top left, rgba(245,106,106,0.12), transparent 60%); }
+    .tool-card:hover { border-color: var(--accent); }
+    .tc-convert:hover { border-color: var(--accent2); }
+    .tc-resize:hover { border-color: var(--accent3); }
+    .tc-crop:hover { border-color: var(--danger); }
+    .tool-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+    }
+    .tool-icon.purple { background: rgba(124,106,245,0.15); }
+    .tool-icon.orange { background: rgba(245,149,106,0.15); }
+    .tool-icon.teal { background: rgba(106,245,200,0.15); }
+    .tool-icon.red { background: rgba(245,106,106,0.15); }
+    .tool-card h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+    .tool-card p { color: var(--muted); font-size: 0.86rem; line-height: 1.55; }
+    .tool-card .arrow {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      color: var(--muted);
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+    }
+    .tool-card:hover .arrow { transform: translate(3px,-3px); }
+
+    /* ===== TOOL WORKSPACE ===== */
+    #workspace { padding: 0 24px 64px; max-width: 1200px; margin: 0 auto; }
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 24px;
+      align-items: start;
+    }
+    .tool-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .tool-panel-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 14px 8px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: color 0.2s, background 0.2s;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(124,106,245,0.05); }
+    .tool-body { padding: 28px; display: none; }
+    .tool-body.active { display: block; }
+
+    /* ===== DROP ZONE ===== */
+    .drop-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 48px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      position: relative;
+    }
+    .drop-zone:hover, .drop-zone.dragover {
+      border-color: var(--accent);
+      background: rgba(124,106,245,0.05);
+    }
+    .drop-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    .drop-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .drop-zone h4 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .drop-zone p { color: var(--muted); font-size: 0.82rem; }
+
+    /* ===== DROP ZONE LOADED STATE ===== */
+    .drop-zone.has-files {
+      border-color: var(--accent);
+      background: rgba(124,106,245,0.05);
+      padding: 16px;
+    }
+    .dz-default-content { transition: opacity 0.2s; }
+    .drop-zone.has-files .dz-default-content { display: none; }
+    .dz-file-preview { display: none; width: 100%; }
+    .drop-zone.has-files .dz-file-preview { display: block; }
+    .dz-file-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .dz-file-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dz-check {
+      width: 22px; height: 22px;
+      background: var(--accent3);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      color: #0a0a0f;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .dz-file-count {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .dz-change-btn {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 100px;
+      transition: color 0.2s, border-color 0.2s;
+      position: relative;
+      z-index: 2;
+      pointer-events: none; /* let the file input handle clicks */
+    }
+    .drop-zone.has-files:hover .dz-change-btn {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+    .dz-thumbs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dz-thumb {
+      position: relative;
+      width: 64px;
+      flex-shrink: 0;
+    }
+    .dz-thumb img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      display: block;
+    }
+    .dz-thumb-name {
+      font-size: 0.65rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 64px;
+    }
+    .dz-more-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      border: 1.5px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* ===== CONTROLS ===== */
+    .ctrl-group { margin-top: 22px; }
+    .ctrl-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .ctrl-label span { color: var(--text); }
+    .preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .preset-btn {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .preset-btn:hover, .preset-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      height: 4px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    input[type="number"], input[type="text"], select {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      width: 100%;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .input-group { display: flex; flex-direction: column; gap: 5px; }
+    .input-group label { font-size: 0.78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--muted); }
+    .checkbox-row input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; }
+
+    /* ===== PROGRESS ===== */
+    .progress-wrap { margin-top: 16px; display: none; }
+    .progress-wrap.show { display: block; }
+    .progress-bar-bg {
+      height: 6px;
+      background: var(--surface2);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent3));
+      border-radius: 100px;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+    .progress-label { font-size: 0.78rem; color: var(--muted); margin-top: 6px; text-align: center; }
+
+    /* ===== PROCESS BUTTON ===== */
+    .process-btn {
+      width: 100%;
+      margin-top: 22px;
+      padding: 13px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: var(--font-display);
+      letter-spacing: 0.02em;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .process-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+    .process-btn:active { transform: translateY(0); }
+    .process-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    /* ===== RESULTS ===== */
+    .results-area { margin-top: 24px; display: none; }
+    .results-area.show { display: block; }
+    .result-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .result-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+    .result-info { flex: 1; min-width: 0; }
+    .result-name { font-weight: 600; font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .result-meta { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+    .result-saving { font-size: 0.78rem; color: var(--accent3); font-weight: 600; }
+    .dl-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: opacity 0.2s;
+    }
+    .dl-btn:hover { opacity: 0.85; }
+
+    /* ===== BEFORE / AFTER ===== */
+    .preview-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .preview-box { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .preview-box img { width: 100%; height: 140px; object-fit: contain; background: var(--surface2); }
+    .preview-label { background: var(--surface2); padding: 5px 10px; font-size: 0.75rem; color: var(--muted); font-weight: 600; text-align: center; }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar-widget {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .sidebar-widget h4 { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; margin-bottom: 12px; }
+    .quick-links { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .quick-links a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      padding: 7px 10px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .quick-links a:hover { background: var(--surface2); color: var(--text); }
+
+    /* ===== SEO CONTENT ===== */
+    .seo-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-top: 40px;
+    }
+    .seo-block h2 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-bottom: 14px; }
+    .seo-block h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 20px 0 8px; }
+    .seo-block p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 10px; }
+    .seo-block ol, .seo-block ul { padding-left: 22px; color: var(--muted); font-size: 0.9rem; line-height: 2; }
+
+    /* ===== STATS ===== */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin: 40px 0;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      text-align: center;
+    }
+    .stat-num { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--accent); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; font-weight: 500; }
+
+    /* ===== PAGE VIEWS ===== */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ===== LEGAL PAGES ===== */
+    .legal-body { max-width: 780px; margin: 0 auto; padding: 48px 24px; }
+    .legal-body h1 { font-family: var(--font-display); font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+    .legal-body .updated { color: var(--muted); font-size: 0.85rem; margin-bottom: 32px; }
+    .legal-body h2 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin: 28px 0 10px; }
+    .legal-body p { color: var(--muted); font-size: 0.9rem; line-height: 1.75; margin-bottom: 14px; }
+    .legal-body ul { padding-left: 22px; color: var(--muted); font-size: 0.9rem; line-height: 2; }
+
+    /* ===== CONTACT FORM ===== */
+    .contact-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      max-width: 540px;
+      margin-top: 28px;
+    }
+    .contact-form input, .contact-form textarea, .contact-form select {
+      margin-bottom: 14px;
+    }
+    .contact-form textarea {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .contact-form textarea:focus { border-color: var(--accent); }
+    .submit-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: opacity 0.2s;
+    }
+    .submit-btn:hover { opacity: 0.85; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 40px 24px 28px;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+    .footer-col h5 {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .footer-col a { display: block; color: var(--muted); font-size: 0.85rem; margin-bottom: 8px; transition: color 0.15s; }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: var(--muted); }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 10px 24px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ===== CROPPER CANVAS ===== */
+    .crop-container { position: relative; display: inline-block; margin: 0 auto; display: block; text-align: center; }
+    .crop-canvas { cursor: crosshair; border: 1px solid var(--border); border-radius: 8px; max-width: 100%; }
+    .ratio-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .ad-sidebar { display: none; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 540px) {
+      .preview-compare { grid-template-columns: 1fr; }
+      .row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">🖼 Pixel<span>Kit</span></div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+      <li><a href="#" onclick="openTool('compress')">Compress</a></li>
+      <li><a href="#" onclick="openTool('convert')">Convert</a></li>
+      <li><a href="#" onclick="openTool('resize')">Resize</a></li>
+      <li><a href="#" onclick="openTool('crop')">Crop</a></li>
+      <li><a href="#" onclick="showPage('about')" id="nav-about">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light mode">🌙</button>
+      <button class="hamburger" onclick="toggleMenu()">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="page-home">
+
+  <!-- Header Ad -->
+  <div class="ad-banner ad-header">Advertisement</div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>Free Online<br /><em>Image Tools</em></h1>
+    <p>Compress, convert, resize and crop images instantly in your browser. No uploads, no accounts, 100% private.</p>
+    <div class="hero-badges">
+      <span class="badge"><b>100%</b> Free Forever</span>
+      <span class="badge"><b>Browser‑based</b> Processing</span>
+      <span class="badge"><b>No Sign‑up</b> Required</span>
+      <span class="badge"><b>Instant</b> Downloads</span>
+    </div>
+  </div>
+
+  <!-- Tool Cards -->
+  <div class="section">
+    <h2 class="section-title">Choose a Tool</h2>
+    <p class="section-sub">Click any tool to get started immediately</p>
+    <div class="tool-cards">
+      <div class="tool-card tc-compress" onclick="openTool('compress')">
+        <span class="arrow">↗</span>
+        <div class="tool-icon purple">🗜</div>
+        <h3>Image Compressor</h3>
+        <p>Reduce file size to 20KB, 50KB or 100KB. Adjust quality with a simple slider.</p>
+      </div>
+      <div class="tool-card tc-convert" onclick="openTool('convert')">
+        <span class="arrow">↗</span>
+        <div class="tool-icon orange">🔄</div>
+        <h3>Image Converter</h3>
+        <p>Convert JPG, PNG, WebP, BMP and GIF between any format. Batch supported.</p>
+      </div>
+      <div class="tool-card tc-resize" onclick="openTool('resize')">
+        <span class="arrow">↗</span>
+        <div class="tool-icon teal">⬛</div>
+        <h3>Image Resizer</h3>
+        <p>Resize by exact pixels or percentage. Lock aspect ratio with one click.</p>
+      </div>
+      <div class="tool-card tc-crop" onclick="openTool('crop')">
+        <span class="arrow">↗</span>
+        <div class="tool-icon red">✂️</div>
+        <h3>Image Cropper</h3>
+        <p>Free-form or fixed-ratio cropping with interactive drag preview.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="section" style="padding-top:0">
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">Powerful Tools</div></div>
+      <div class="stat-card"><div class="stat-num">6+</div><div class="stat-label">Formats Supported</div></div>
+      <div class="stat-card"><div class="stat-num">0</div><div class="stat-label">Data Uploaded</div></div>
+      <div class="stat-card"><div class="stat-num">∞</div><div class="stat-label">Free Forever</div></div>
+    </div>
+
+    <div class="seo-block">
+      <h2>Free Image Compression & Conversion Tools Online</h2>
+      <p>PixelKit provides professional-grade image processing directly in your web browser — no uploads, no server costs, no privacy concerns. Whether you need to compress an image to 100KB for email attachments, convert PNG to WebP for faster websites, or resize photos for social media, PixelKit handles it all instantly.</p>
+      <h3>Why Compress Images?</h3>
+      <p>Large images slow down websites, fill up storage, and hit email size limits. Our Image Compressor lets you reduce file size by up to 90% while maintaining great visual quality. Target specific sizes like 20KB, 50KB, 100KB or 200KB with a single click.</p>
+      <h3>Format Conversion Made Simple</h3>
+      <p>Modern web formats like WebP deliver smaller files than traditional JPG or PNG. Use our Image Converter to batch-convert your entire image library to the most efficient format for your needs — completely free.</p>
+      <h3>Privacy First</h3>
+      <p>All processing happens locally in your browser using the HTML5 Canvas API. Your images never leave your device. No file storage, no data collection, no tracking beyond anonymous analytics.</p>
+      <h3>How to Compress an Image</h3>
+      <ol>
+        <li>Click the <strong>Image Compressor</strong> tool above</li>
+        <li>Drag and drop or select your image file</li>
+        <li>Choose a preset size (20KB, 50KB, 100KB, 200KB) or use the quality slider</li>
+        <li>Click <strong>Compress Image</strong></li>
+        <li>Download your compressed file instantly</li>
+      </ol>
+    </div>
+  </div>
+</div><!-- /page-home -->
+
+<!-- ===== TOOL WORKSPACE PAGE ===== -->
+<div class="page" id="page-tool">
+  <div class="ad-banner ad-header">Advertisement</div>
+
+  <div id="workspace">
+    <div class="workspace-grid">
+
+      <!-- MAIN PANEL -->
+      <div>
+        <div class="tool-panel">
+          <div class="tool-panel-tabs">
+            <button class="tab-btn active" onclick="switchTab('compress')" id="tab-compress">🗜 Compress</button>
+            <button class="tab-btn" onclick="switchTab('convert')" id="tab-convert">🔄 Convert</button>
+            <button class="tab-btn" onclick="switchTab('resize')" id="tab-resize">⬛ Resize</button>
+            <button class="tab-btn" onclick="switchTab('crop')" id="tab-crop">✂ Crop</button>
+          </div>
+
+          <!-- ===== COMPRESS ===== -->
+          <div class="tool-body active" id="body-compress">
+            <h2 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;margin-bottom:4px">Compress Image</h2>
+            <p style="color:var(--muted);font-size:0.85rem;margin-bottom:20px">Reduce file size while maintaining quality</p>
+
+            <div class="drop-zone" id="dz-compress" ondragover="dzOver(event,'compress')" ondragleave="dzLeave('compress')" ondrop="dzDrop(event,'compress')">
+              <input type="file" accept="image/*" multiple onchange="loadFiles(this,'compress')" />
+              <div class="dz-default-content">
+                <div class="drop-icon">🗜</div>
+                <h4>Drop images here or click to browse</h4>
+                <p>Supports JPG, PNG, WebP, BMP, GIF · Multiple files OK</p>
+              </div>
+              <div class="dz-file-preview" id="dzp-compress"></div>
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label">TARGET SIZE PRESETS</div>
+              <div class="preset-row">
+                <button class="preset-btn" onclick="setPreset(this,20)">20 KB</button>
+                <button class="preset-btn" onclick="setPreset(this,50)">50 KB</button>
+                <button class="preset-btn active" onclick="setPreset(this,100)">100 KB</button>
+                <button class="preset-btn" onclick="setPreset(this,200)">200 KB</button>
+                <button class="preset-btn" onclick="setPreset(this,0)">Custom</button>
+              </div>
+              <div id="custom-kb-wrap" style="display:none;margin-top:8px">
+                <input type="number" id="custom-kb" placeholder="Enter target KB (e.g. 75)" min="5" max="5000" />
+              </div>
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label">QUALITY <span id="q-val">80%</span></div>
+              <input type="range" id="quality-slider" min="10" max="100" value="80" oninput="document.getElementById('q-val').textContent=this.value+'%'" />
+            </div>
+
+            <div class="progress-wrap" id="prog-compress">
+              <div class="progress-bar-bg"><div class="progress-bar-fill" id="fill-compress"></div></div>
+              <div class="progress-label" id="plabel-compress">Processing…</div>
+            </div>
+
+            <div id="preview-compare-compress" class="preview-compare" style="display:none">
+              <div class="preview-box">
+                <img id="before-img" src="" alt="Before" />
+                <div class="preview-label">Before</div>
+              </div>
+              <div class="preview-box">
+                <img id="after-img" src="" alt="After" />
+                <div class="preview-label">After</div>
+              </div>
+            </div>
+
+            <button class="process-btn" id="btn-compress" disabled onclick="runCompress()">Compress Image</button>
+
+            <div class="results-area" id="res-compress"></div>
+          </div>
+
+          <!-- ===== CONVERT ===== -->
+          <div class="tool-body" id="body-convert">
+            <h2 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;margin-bottom:4px">Convert Image</h2>
+            <p style="color:var(--muted);font-size:0.85rem;margin-bottom:20px">Change format between JPG, PNG, WebP, BMP, GIF</p>
+
+            <div class="drop-zone" id="dz-convert" ondragover="dzOver(event,'convert')" ondragleave="dzLeave('convert')" ondrop="dzDrop(event,'convert')">
+              <input type="file" accept="image/*" multiple onchange="loadFiles(this,'convert')" />
+              <div class="dz-default-content">
+                <div class="drop-icon">🔄</div>
+                <h4>Drop images here or click to browse</h4>
+                <p>Supports JPG, PNG, WebP, BMP, GIF · Batch conversion</p>
+              </div>
+              <div class="dz-file-preview" id="dzp-convert"></div>
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label">OUTPUT FORMAT</div>
+              <select id="convert-fmt">
+                <option value="image/jpeg">JPG / JPEG</option>
+                <option value="image/png" selected>PNG</option>
+                <option value="image/webp">WebP</option>
+              </select>
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label">QUALITY (for JPG/WebP) <span id="cv-q-val">90%</span></div>
+              <input type="range" id="convert-quality" min="10" max="100" value="90" oninput="document.getElementById('cv-q-val').textContent=this.value+'%'" />
+            </div>
+
+            <div class="progress-wrap" id="prog-convert">
+              <div class="progress-bar-bg"><div class="progress-bar-fill" id="fill-convert"></div></div>
+              <div class="progress-label" id="plabel-convert">Processing…</div>
+            </div>
+
+            <button class="process-btn" id="btn-convert" disabled onclick="runConvert()">Convert Images</button>
+
+            <div class="results-area" id="res-convert"></div>
+          </div>
+
+          <!-- ===== RESIZE ===== -->
+          <div class="tool-body" id="body-resize">
+            <h2 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;margin-bottom:4px">Resize Image</h2>
+            <p style="color:var(--muted);font-size:0.85rem;margin-bottom:20px">Change image dimensions by pixels or percentage</p>
+
+            <div class="drop-zone" id="dz-resize" ondragover="dzOver(event,'resize')" ondragleave="dzLeave('resize')" ondrop="dzDrop(event,'resize')">
+              <input type="file" accept="image/*" multiple onchange="loadFiles(this,'resize')" />
+              <div class="dz-default-content">
+                <div class="drop-icon">⬛</div>
+                <h4>Drop images here or click to browse</h4>
+                <p>Supports JPG, PNG, WebP, BMP, GIF</p>
+              </div>
+              <div class="dz-file-preview" id="dzp-resize"></div>
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label">RESIZE MODE</div>
+              <select id="resize-mode" onchange="toggleResizeMode()">
+                <option value="pixels">By Pixels</option>
+                <option value="percent">By Percentage</option>
+              </select>
+            </div>
+
+            <div id="resize-pixels" class="ctrl-group">
+              <div class="row-2">
+                <div class="input-group">
+                  <label>Width (px)</label>
+                  <input type="number" id="resize-w" placeholder="e.g. 800" min="1" />
+                </div>
+                <div class="input-group">
+                  <label>Height (px)</label>
+                  <input type="number" id="resize-h" placeholder="e.g. 600" min="1" />
+                </div>
+              </div>
+              <div class="checkbox-row" style="margin-top:10px">
+                <input type="checkbox" id="lock-ratio" checked />
+                <label for="lock-ratio">Lock aspect ratio</label>
+              </div>
+            </div>
+
+            <div id="resize-percent" class="ctrl-group" style="display:none">
+              <div class="ctrl-label">SCALE <span id="pct-val">50%</span></div>
+              <input type="range" id="percent-slider" min="5" max="200" value="50" oninput="document.getElementById('pct-val').textContent=this.value+'%'" />
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-label">OUTPUT FORMAT</div>
+              <select id="resize-fmt">
+                <option value="image/jpeg">JPG</option>
+                <option value="image/png" selected>PNG</option>
+                <option value="image/webp">WebP</option>
+              </select>
+            </div>
+
+            <div class="progress-wrap" id="prog-resize">
+              <div class="progress-bar-bg"><div class="progress-bar-fill" id="fill-resize"></div></div>
+              <div class="progress-label" id="plabel-resize">Processing…</div>
+            </div>
+
+            <button class="process-btn" id="btn-resize" disabled onclick="runResize()">Resize Image</button>
+
+            <div class="results-area" id="res-resize"></div>
+          </div>
+
+          <!-- ===== CROP ===== -->
+          <div class="tool-body" id="body-crop">
+            <h2 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;margin-bottom:4px">Crop Image</h2>
+            <p style="color:var(--muted);font-size:0.85rem;margin-bottom:20px">Draw a crop region. Supports fixed ratios.</p>
+
+            <div class="drop-zone" id="dz-crop" ondragover="dzOver(event,'crop')" ondragleave="dzLeave('crop')" ondrop="dzDrop(event,'crop')">
+              <input type="file" accept="image/*" onchange="loadFiles(this,'crop')" />
+              <div class="dz-default-content">
+                <div class="drop-icon">✂️</div>
+                <h4>Drop an image here or click to browse</h4>
+                <p>Single image. Drag to select crop area.</p>
+              </div>
+              <div class="dz-file-preview" id="dzp-crop"></div>
+            </div>
+
+            <div id="crop-controls" style="display:none">
+              <div class="ctrl-group">
+                <div class="ctrl-label">ASPECT RATIO</div>
+                <div class="ratio-row">
+                  <button class="preset-btn active" onclick="setCropRatio(this,0,0)">Free</button>
+                  <button class="preset-btn" onclick="setCropRatio(this,1,1)">1:1</button>
+                  <button class="preset-btn" onclick="setCropRatio(this,4,3)">4:3</button>
+                  <button class="preset-btn" onclick="setCropRatio(this,16,9)">16:9</button>
+                  <button class="preset-btn" onclick="setCropRatio(this,3,2)">3:2</button>
+                </div>
+              </div>
+              <div class="crop-container">
+                <canvas id="crop-canvas" class="crop-canvas"></canvas>
+              </div>
+              <div class="ctrl-label" id="crop-info" style="margin-top:8px;text-align:center"></div>
+              <div class="ctrl-group">
+                <div class="ctrl-label">OUTPUT FORMAT</div>
+                <select id="crop-fmt">
+                  <option value="image/jpeg">JPG</option>
+                  <option value="image/png" selected>PNG</option>
+                  <option value="image/webp">WebP</option>
+                </select>
+              </div>
+              <button class="process-btn" onclick="runCrop()">Crop &amp; Download</button>
+            </div>
+          </div>
+
+        </div><!-- /tool-panel -->
+
+        <!-- SEO CONTENT BLOCKS -->
+        <div class="seo-block" id="seo-compress">
+          <h2>How to Compress an Image Online — Free & Instant</h2>
+          <p>PixelKit's Image Compressor reduces JPG, PNG, and WebP file sizes significantly — often by 60–90% — without visible quality loss. The compression runs entirely in your browser using the HTML5 Canvas API, so no file ever leaves your device.</p>
+          <h3>Compress Image to 100KB</h3>
+          <p>To reduce an image to exactly 100KB, select the <strong>100 KB</strong> preset button. PixelKit iteratively adjusts JPEG quality until the output file size matches your target. This is perfect for government forms, email attachments, and social media uploads that enforce strict file size limits.</p>
+          <h3>Compress Image to 50KB</h3>
+          <p>The 50KB preset is ideal for profile photos, thumbnails, and mobile-optimized images. Our algorithm finds the optimal quality setting that keeps the file below 50KB while maximizing visual clarity.</p>
+          <h3>Step-by-Step Instructions</h3>
+          <ol>
+            <li>Upload one or more images using the drag-and-drop area above.</li>
+            <li>Choose a preset target size: 20KB, 50KB, 100KB, or 200KB — or enter a custom KB value.</li>
+            <li>Adjust the quality slider for manual control.</li>
+            <li>Click <strong>Compress Image</strong> and wait a moment.</li>
+            <li>Download each compressed image individually or download all as a ZIP.</li>
+          </ol>
+          <p>Related tools: <a href="#" onclick="openTool('convert')">Image Converter</a> · <a href="#" onclick="openTool('resize')">Image Resizer</a> · <a href="#" onclick="openTool('crop')">Image Cropper</a></p>
+        </div>
+
+        <div class="seo-block" id="seo-convert" style="display:none">
+          <h2>Convert Images Online — JPG to PNG, PNG to WebP & More</h2>
+          <p>Convert between any combination of JPG, PNG, WebP, BMP, and GIF. All conversion happens instantly in your browser. No uploads, no waiting, no watermarks.</p>
+          <h3>JPG to PNG</h3>
+          <p>Converting JPG to PNG adds transparency support and lossless compression. Use this when you need crisp logos or graphics with no background.</p>
+          <h3>PNG to WebP</h3>
+          <p>WebP images are typically 25–35% smaller than PNG with the same quality. Converting to WebP is one of the easiest ways to speed up your website and improve Core Web Vitals scores.</p>
+          <h3>Batch Conversion</h3>
+          <p>Select multiple files at once to convert an entire folder of images in seconds. Each file is processed individually and a download button appears for each result.</p>
+          <p>Related tools: <a href="#" onclick="openTool('compress')">Image Compressor</a> · <a href="#" onclick="openTool('resize')">Image Resizer</a></p>
+        </div>
+
+        <div class="seo-block" id="seo-resize" style="display:none">
+          <h2>Resize Image Online — Free Image Resizer by Pixel or Percentage</h2>
+          <p>PixelKit's Image Resizer lets you change image dimensions precisely. Enter exact pixel dimensions or scale by percentage. The lock aspect ratio option prevents distortion automatically.</p>
+          <h3>Resize by Pixel Dimensions</h3>
+          <p>Enter a target width and height in pixels. Enable <strong>Lock aspect ratio</strong> and only set one dimension — the other adjusts automatically to prevent stretching.</p>
+          <h3>Resize by Percentage</h3>
+          <p>Scale an image to 50%, 75%, or any custom percentage of its original size. Great for quickly generating thumbnails or lower-resolution previews.</p>
+          <p>Related tools: <a href="#" onclick="openTool('compress')">Image Compressor</a> · <a href="#" onclick="openTool('crop')">Image Cropper</a></p>
+        </div>
+
+        <div class="seo-block" id="seo-crop" style="display:none">
+          <h2>Crop Image Online — Free Interactive Image Cropper</h2>
+          <p>PixelKit's Image Cropper lets you select any region of an image by dragging directly on the canvas. Choose from common aspect ratios (1:1, 4:3, 16:9, 3:2) or crop freely.</p>
+          <h3>Free Crop</h3>
+          <p>Select any custom region by clicking and dragging on the image. Perfect for removing unwanted borders, cropping portraits, or isolating a specific detail.</p>
+          <h3>Fixed Ratio Crop</h3>
+          <p>Use the 1:1 preset for Instagram squares, 16:9 for YouTube thumbnails, or 4:3 for standard photo prints. The crop selection snaps to your chosen ratio automatically.</p>
+          <p>Related tools: <a href="#" onclick="openTool('compress')">Image Compressor</a> · <a href="#" onclick="openTool('resize')">Image Resizer</a></p>
+        </div>
+
+      </div><!-- /main col -->
+
+      <!-- SIDEBAR -->
+      <div>
+        <!-- Sidebar Ad -->
+        <div class="ad-banner ad-sidebar">Advertisement</div>
+
+        <div class="sidebar-widget" style="margin-top:16px">
+          <h4>🔗 All Tools</h4>
+          <ul class="quick-links">
+            <li><a href="#" onclick="openTool('compress')">🗜 Compress Image</a></li>
+            <li><a href="#" onclick="openTool('compress')">📦 Compress to 100KB</a></li>
+            <li><a href="#" onclick="openTool('compress')">📦 Compress to 50KB</a></li>
+            <li><a href="#" onclick="openTool('compress')">📦 Compress to 20KB</a></li>
+            <li><a href="#" onclick="openTool('convert')">🔄 JPG to PNG</a></li>
+            <li><a href="#" onclick="openTool('convert')">🔄 PNG to WebP</a></li>
+            <li><a href="#" onclick="openTool('convert')">🔄 WebP to JPG</a></li>
+            <li><a href="#" onclick="openTool('resize')">⬛ Resize Image</a></li>
+            <li><a href="#" onclick="openTool('crop')">✂ Crop Image</a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-widget">
+          <h4>💡 Tips</h4>
+          <ul class="quick-links">
+            <li><a href="#">Use WebP for web images</a></li>
+            <li><a href="#">PNG for transparent backgrounds</a></li>
+            <li><a href="#">JPG for photos &amp; gradients</a></li>
+            <li><a href="#">Compress before uploading</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div><!-- /workspace-grid -->
+  </div><!-- /workspace -->
+</div><!-- /page-tool -->
+
+<!-- ===== ABOUT PAGE ===== -->
+<div class="page" id="page-about">
+  <div class="legal-body">
+    <h1>About PixelKit</h1>
+    <p class="updated">Your trusted browser-based image tools platform</p>
+    <p>PixelKit was built with a single mission: provide fast, free, and privacy-respecting image processing tools that work entirely in your browser. No servers, no accounts, no fees — ever.</p>
+    <h2>Our Philosophy</h2>
+    <p>Every image you process with PixelKit stays on your device. We use the HTML5 Canvas API to perform all compression, conversion, resizing and cropping locally in your browser. Your photos are never transmitted to any server.</p>
+    <h2>Our Tools</h2>
+    <ul>
+      <li><strong>Image Compressor</strong> — Reduce file sizes to a target KB with quality control</li>
+      <li><strong>Image Converter</strong> — Convert between JPG, PNG, WebP, BMP and GIF</li>
+      <li><strong>Image Resizer</strong> — Change dimensions by pixels or percentage</li>
+      <li><strong>Image Cropper</strong> — Interactive free or ratio-locked cropping</li>
+    </ul>
+    <h2>Contact</h2>
+    <p>Questions or suggestions? <a href="#" onclick="showPage('contact')">Contact us here.</a></p>
+  </div>
+</div>
+
+<!-- ===== CONTACT PAGE ===== -->
+<div class="page" id="page-contact">
+  <div class="legal-body">
+    <h1>Contact Us</h1>
+    <p class="updated">We'd love to hear from you</p>
+    <p>Have a question, bug report, or feature request? Fill out the form below and we'll get back to you as soon as possible.</p>
+    <div class="contact-form">
+      <div class="input-group" style="margin-bottom:14px">
+        <label>Your Name</label>
+        <input type="text" placeholder="Jane Smith" />
+      </div>
+      <div class="input-group" style="margin-bottom:14px">
+        <label>Email Address</label>
+        <input type="text" placeholder="jane@example.com" />
+      </div>
+      <div class="input-group" style="margin-bottom:14px">
+        <label>Subject</label>
+        <select>
+          <option>General Question</option>
+          <option>Bug Report</option>
+          <option>Feature Request</option>
+          <option>Partnership</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us what's on your mind…"></textarea>
+      </div>
+      <button class="submit-btn" onclick="showToast('Message sent! We\'ll reply soon.')">Send Message</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PRIVACY PAGE ===== -->
+<div class="page" id="page-privacy">
+  <div class="legal-body">
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: March 2026</p>
+    <p>PixelKit is committed to protecting your privacy. This policy explains what information we collect, how we use it, and your rights.</p>
+    <h2>1. Image Processing</h2>
+    <p>All image processing is performed locally in your browser. Your images are <strong>never uploaded to our servers</strong>. We do not store, access, or transmit your image files. Files are automatically cleared from memory when you close or refresh the page.</p>
+    <h2>2. Cookies</h2>
+    <p>We use essential cookies to remember your theme preference (dark/light mode). We may also use analytics cookies (Google Analytics) to understand aggregate usage patterns. No personally identifiable information is stored in cookies. You may disable cookies in your browser settings at any time.</p>
+    <h2>3. Analytics</h2>
+    <p>We use Google Analytics to collect anonymous usage data such as page views, session duration, and geographic region. This data helps us improve our tools. All data is aggregated and anonymized. IP addresses are anonymized before storage.</p>
+    <h2>4. Advertising</h2>
+    <p>PixelKit displays advertisements served by Google AdSense. Google may use cookies and web beacons to serve ads based on your prior visits to this or other websites. You can opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ad Settings</a>.</p>
+    <h2>5. File Deletion Policy</h2>
+    <p>Because all processing is browser-based, no files are stored on our servers. Images exist only in your browser's memory and are automatically discarded when you navigate away from the tool or close the browser tab.</p>
+    <h2>6. Third-Party Links</h2>
+    <p>Our website may contain links to external sites. We are not responsible for the privacy practices of those sites.</p>
+    <h2>7. Children's Privacy</h2>
+    <p>PixelKit is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+    <h2>8. Contact</h2>
+    <p>For privacy questions, <a href="#" onclick="showPage('contact')">contact us here</a>.</p>
+  </div>
+</div>
+
+<!-- ===== TERMS PAGE ===== -->
+<div class="page" id="page-terms">
+  <div class="legal-body">
+    <h1>Terms and Conditions</h1>
+    <p class="updated">Last updated: March 2026</p>
+    <p>By using PixelKit, you agree to these Terms and Conditions. Please read them carefully.</p>
+    <h2>1. Use of Service</h2>
+    <p>PixelKit provides free, browser-based image processing tools. You may use these tools for personal and commercial purposes, subject to these terms.</p>
+    <h2>2. Prohibited Uses</h2>
+    <ul>
+      <li>Processing illegal or harmful content</li>
+      <li>Attempting to reverse-engineer, scrape, or abuse our service</li>
+      <li>Using automated bots to make excessive requests</li>
+    </ul>
+    <h2>3. Intellectual Property</h2>
+    <p>You retain full ownership of any images you process with PixelKit. We claim no rights over your content.</p>
+    <h2>4. Disclaimer of Warranties</h2>
+    <p>PixelKit is provided "as is" without warranties of any kind. We do not guarantee uninterrupted availability or error-free operation.</p>
+    <h2>5. Limitation of Liability</h2>
+    <p>PixelKit shall not be liable for any indirect, incidental, or consequential damages arising from your use of the service.</p>
+    <h2>6. Changes to Terms</h2>
+    <p>We may update these terms periodically. Continued use constitutes acceptance of any changes.</p>
+  </div>
+</div>
+
+<!-- ===== DISCLAIMER PAGE ===== -->
+<div class="page" id="page-disclaimer">
+  <div class="legal-body">
+    <h1>Disclaimer</h1>
+    <p class="updated">Last updated: March 2026</p>
+    <p>The information and tools provided on PixelKit are for general use only. While we strive to ensure accuracy and reliability, we make no warranties about the completeness, accuracy, or suitability of the service for any particular purpose.</p>
+    <h2>No Liability for Data Loss</h2>
+    <p>Always keep original copies of your images before processing. PixelKit is not responsible for any data loss resulting from use of our tools.</p>
+    <h2>Advertising</h2>
+    <p>PixelKit displays third-party advertisements via Google AdSense. These ads are provided by Google and governed by Google's advertising policies. PixelKit does not endorse any advertised products or services.</p>
+    <h2>External Links</h2>
+    <p>Links to external websites are provided for convenience only. PixelKit does not control, endorse, or take responsibility for third-party content.</p>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="ad-banner ad-footer">Advertisement</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="logo" style="margin-bottom:12px">🖼 Pixel<span style="color:var(--accent)">Kit</span></div>
+        <p style="font-size:0.82rem;color:var(--muted);line-height:1.65">Free online image tools. Compress, convert, resize and crop directly in your browser.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Tools</h5>
+        <a href="#" onclick="openTool('compress')">Image Compressor</a>
+        <a href="#" onclick="openTool('convert')">Image Converter</a>
+        <a href="#" onclick="openTool('resize')">Image Resizer</a>
+        <a href="#" onclick="openTool('crop')">Image Cropper</a>
+      </div>
+      <div class="footer-col">
+        <h5>Compress To</h5>
+        <a href="#" onclick="openToolPreset('compress',20)">Compress to 20KB</a>
+        <a href="#" onclick="openToolPreset('compress',50)">Compress to 50KB</a>
+        <a href="#" onclick="openToolPreset('compress',100)">Compress to 100KB</a>
+        <a href="#" onclick="openToolPreset('compress',200)">Compress to 200KB</a>
+      </div>
+      <div class="footer-col">
+        <h5>Convert</h5>
+        <a href="#" onclick="openTool('convert')">JPG to PNG</a>
+        <a href="#" onclick="openTool('convert')">PNG to WebP</a>
+        <a href="#" onclick="openTool('convert')">WebP to JPG</a>
+        <a href="#" onclick="openTool('convert')">BMP to PNG</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#" onclick="showPage('about')">About Us</a>
+        <a href="#" onclick="showPage('contact')">Contact</a>
+        <a href="#" onclick="showPage('privacy')">Privacy Policy</a>
+        <a href="#" onclick="showPage('terms')">Terms &amp; Conditions</a>
+        <a href="#" onclick="showPage('disclaimer')">Disclaimer</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 PixelKit. All rights reserved.</p>
+      <p>All image processing is local — your files never leave your browser.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  /* ===== PAGE ROUTING ===== */
+  let currentPage = 'home';
+
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name)?.classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('nav-' + name)?.classList.add('active');
+    currentPage = name;
+    window.scrollTo(0, 0);
+  }
+
+  function openTool(tool) {
+    showPage('tool');
+    switchTab(tool);
+  }
+
+  function openToolPreset(tool, kb) {
+    openTool(tool);
+    const btns = document.querySelectorAll('#body-compress .preset-btn');
+    btns.forEach(b => b.classList.remove('active'));
+    const matching = [...btns].find(b => b.textContent.trim() === kb + ' KB');
+    if (matching) { matching.classList.add('active'); targetKB = kb; }
+  }
+
+  /* ===== THEME ===== */
+  let dark = false;
+  document.body.classList.add('light');
+  function toggleTheme() {
+    dark = !dark;
+    document.body.classList.toggle('light', !dark);
+    document.querySelector('.theme-toggle').textContent = dark ? '🌙' : '☀️';
+  } 
+
+  /* ===== HAMBURGER ===== */
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '60px';
+    links.style.left = '0';
+    links.style.right = '0';
+    links.style.background = 'var(--surface)';
+    links.style.padding = '16px';
+    links.style.zIndex = '200';
+    links.style.borderBottom = '1px solid var(--border)';
+  }
+
+  /* ===== TABS ===== */
+  function switchTab(tool) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tool-body').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.seo-block').forEach(b => b.style.display = 'none');
+    document.getElementById('tab-' + tool)?.classList.add('active');
+    document.getElementById('body-' + tool)?.classList.add('active');
+    const seo = document.getElementById('seo-' + tool);
+    if (seo) seo.style.display = 'block';
+  }
+  // init seo blocks
+  document.querySelectorAll('.seo-block').forEach((b,i) => b.style.display = i===0 ? 'block':'none');
+
+  /* ===== DROP ZONE ===== */
+  const fileStore = { compress:[], convert:[], resize:[], crop:[] };
+  const imgOriginals = { compress:[], convert:[], resize:[], crop:[] };
+
+  function dzOver(e, id) {
+    e.preventDefault();
+    document.getElementById('dz-'+id)?.classList.add('dragover');
+  }
+  function dzLeave(id) {
+    document.getElementById('dz-'+id)?.classList.remove('dragover');
+  }
+  function dzDrop(e, id) {
+    e.preventDefault();
+    dzLeave(id);
+    const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+    if (files.length) processFiles(files, id);
+  }
+  function loadFiles(input, id) {
+    const files = Array.from(input.files);
+    if (files.length) processFiles(files, id);
+  }
+
+  function processFiles(files, id) {
+    fileStore[id] = files;
+    imgOriginals[id] = [];
+    document.getElementById('btn-' + id).disabled = false;
+
+    // Rich dropzone preview
+    const dz = document.getElementById('dz-' + id);
+    const preview = document.getElementById('dzp-' + id);
+    dz.classList.add('has-files');
+
+    const maxThumbs = 5;
+    const shown = Array.from(files).slice(0, maxThumbs);
+    const extra = files.length - shown.length;
+
+    let thumbsHTML = '<div class="dz-thumbs">';
+    let loaded = 0;
+
+    // Build header
+    preview.innerHTML = `
+      <div class="dz-file-header">
+        <div class="dz-file-header-left">
+          <div class="dz-check">✓</div>
+          <span class="dz-file-count">${files.length} image${files.length > 1 ? 's' : ''} ready</span>
+        </div>
+        <span class="dz-change-btn">Change files</span>
+      </div>
+      <div class="dz-thumbs" id="dz-thumbs-${id}"></div>
+    `;
+
+    const thumbsContainer = document.getElementById('dz-thumbs-' + id);
+
+    shown.forEach((file, i) => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'dz-thumb';
+        const sizeKB = (file.size / 1024).toFixed(0);
+        const shortName = file.name.length > 10 ? file.name.slice(0, 8) + '…' : file.name;
+        wrapper.innerHTML = `
+          <img src="${e.target.result}" alt="${file.name}" title="${file.name}" />
+          <div class="dz-thumb-name">${shortName}</div>
+        `;
+        thumbsContainer.appendChild(wrapper);
+        loaded++;
+        if (loaded === shown.length && extra > 0) {
+          const more = document.createElement('div');
+          more.className = 'dz-more-badge';
+          more.textContent = `+${extra}`;
+          thumbsContainer.appendChild(more);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    if (id === 'compress' && files[0]) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById('before-img').src = e.target.result;
+        document.getElementById('after-img').src = e.target.result;
+        document.getElementById('preview-compare-compress').style.display = 'grid';
+      };
+      reader.readAsDataURL(files[0]);
+    }
+    if (id === 'crop' && files[0]) {
+      initCropper(files[0]);
+    }
+  }
+
+  /* ===== TOAST ===== */
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  /* ===== PROGRESS ANIMATION ===== */
+  function animateProgress(id, cb) {
+    const wrap = document.getElementById('prog-' + id);
+    const fill = document.getElementById('fill-' + id);
+    const label = document.getElementById('plabel-' + id);
+    wrap.classList.add('show');
+    fill.style.width = '0%';
+    let pct = 0;
+    const interval = setInterval(() => {
+      pct = Math.min(pct + Math.random() * 15, 90);
+      fill.style.width = pct + '%';
+    }, 150);
+    setTimeout(() => {
+      clearInterval(interval);
+      fill.style.width = '100%';
+      label.textContent = 'Done!';
+      setTimeout(() => { wrap.classList.remove('show'); cb(); }, 500);
+    }, 1200);
+  }
+
+  /* ===== FORMAT EXTENSION HELPER ===== */
+  function fmtExt(mime) {
+    return { 'image/jpeg':'.jpg','image/png':'.png','image/webp':'.webp','image/bmp':'.bmp','image/gif':'.gif' }[mime] || '.jpg';
+  }
+
+  /* ===== RESULTS HTML HELPER ===== */
+  function makeResultCard(thumbSrc, name, meta, savingText, blob, dlName) {
+    const div = document.createElement('div');
+    div.className = 'result-card';
+    const img = document.createElement('img');
+    img.className = 'result-thumb';
+    img.src = thumbSrc;
+    const info = document.createElement('div');
+    info.className = 'result-info';
+    info.innerHTML = `<div class="result-name">${name}</div><div class="result-meta">${meta}</div><div class="result-saving">${savingText}</div>`;
+    const btn = document.createElement('button');
+    btn.className = 'dl-btn';
+    btn.textContent = '↓ Download';
+    btn.onclick = () => {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = dlName;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+    div.append(img, info, btn);
+    return div;
+  }
+
+  /* ===== COMPRESS ===== */
+  let targetKB = 100;
+  function setPreset(btn, kb) {
+    document.querySelectorAll('#body-compress .preset-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    targetKB = kb;
+    document.getElementById('custom-kb-wrap').style.display = kb === 0 ? 'block' : 'none';
+  }
+
+  function runCompress() {
+    const files = fileStore.compress;
+    if (!files.length) return;
+    const kb = targetKB === 0 ? (parseInt(document.getElementById('custom-kb').value) || 100) : targetKB;
+    const targetBytes = kb * 1024;
+    const btn = document.getElementById('btn-compress');
+    btn.disabled = true;
+    const res = document.getElementById('res-compress');
+    res.innerHTML = '';
+    res.classList.remove('show');
+
+    animateProgress('compress', async () => {
+      for (const file of files) {
+        const dataURL = await fileToDataURL(file);
+        const compressed = await compressToTarget(dataURL, targetBytes, file.type);
+        const blob = dataURLToBlob(compressed);
+        const saving = Math.round((1 - blob.size / file.size) * 100);
+        const thumb = compressed;
+        document.getElementById('after-img').src = compressed;
+        const card = makeResultCard(
+          thumb,
+          file.name,
+          `${(file.size/1024).toFixed(1)} KB → ${(blob.size/1024).toFixed(1)} KB`,
+          saving > 0 ? `✨ ${saving}% smaller` : `Processed`,
+          blob,
+          'compressed_' + file.name
+        );
+        res.appendChild(card);
+      }
+      res.classList.add('show');
+      btn.disabled = false;
+    });
+  }
+
+  async function compressToTarget(dataURL, targetBytes, origType) {
+    const mime = origType === 'image/png' ? 'image/jpeg' : (origType || 'image/jpeg');
+    const img = await loadImage(dataURL);
+    let low = 0.05, high = 1.0, best = null;
+    for (let i = 0; i < 14; i++) {
+      const mid = (low + high) / 2;
+      const result = canvasToDataURL(img, img.width, img.height, mime, mid);
+      const bytes = dataURLByteSize(result);
+      if (bytes <= targetBytes) { best = result; low = mid; }
+      else { high = mid; }
+      if (high - low < 0.005) break;
+    }
+    return best || canvasToDataURL(img, img.width, img.height, mime, 0.1);
+  }
+
+  /* ===== CONVERT ===== */
+  function runConvert() {
+    const files = fileStore.convert;
+    if (!files.length) return;
+    const fmt = document.getElementById('convert-fmt').value;
+    const quality = parseInt(document.getElementById('convert-quality').value) / 100;
+    const btn = document.getElementById('btn-convert');
+    btn.disabled = true;
+    const res = document.getElementById('res-convert');
+    res.innerHTML = '';
+    res.classList.remove('show');
+
+    animateProgress('convert', async () => {
+      for (const file of files) {
+        const dataURL = await fileToDataURL(file);
+        const img = await loadImage(dataURL);
+        const result = canvasToDataURL(img, img.width, img.height, fmt, quality);
+        const blob = dataURLToBlob(result);
+        const ext = fmtExt(fmt);
+        const name = file.name.replace(/\.[^.]+$/, '') + ext;
+        const card = makeResultCard(result, name, `${(blob.size/1024).toFixed(1)} KB · ${img.width}×${img.height}`, `Converted to ${ext.replace('.','').toUpperCase()}`, blob, name);
+        res.appendChild(card);
+      }
+      res.classList.add('show');
+      btn.disabled = false;
+    });
+  }
+
+  /* ===== RESIZE ===== */
+  function toggleResizeMode() {
+    const mode = document.getElementById('resize-mode').value;
+    document.getElementById('resize-pixels').style.display = mode === 'pixels' ? 'block' : 'none';
+    document.getElementById('resize-percent').style.display = mode === 'percent' ? 'block' : 'none';
+  }
+
+  function runResize() {
+    const files = fileStore.resize;
+    if (!files.length) return;
+    const mode = document.getElementById('resize-mode').value;
+    const fmt = document.getElementById('resize-fmt').value;
+    const btn = document.getElementById('btn-resize');
+    btn.disabled = true;
+    const res = document.getElementById('res-resize');
+    res.innerHTML = '';
+    res.classList.remove('show');
+
+    animateProgress('resize', async () => {
+      for (const file of files) {
+        const dataURL = await fileToDataURL(file);
+        const img = await loadImage(dataURL);
+        let tw, th;
+        if (mode === 'percent') {
+          const pct = parseInt(document.getElementById('percent-slider').value) / 100;
+          tw = Math.round(img.width * pct);
+          th = Math.round(img.height * pct);
+        } else {
+          const wInput = parseInt(document.getElementById('resize-w').value);
+          const hInput = parseInt(document.getElementById('resize-h').value);
+          const lock = document.getElementById('lock-ratio').checked;
+          const ratio = img.width / img.height;
+          if (wInput && hInput && !lock) { tw = wInput; th = hInput; }
+          else if (wInput) { tw = wInput; th = lock ? Math.round(wInput / ratio) : (hInput || img.height); }
+          else if (hInput) { th = hInput; tw = lock ? Math.round(hInput * ratio) : (wInput || img.width); }
+          else { tw = img.width; th = img.height; }
+        }
+        const result = canvasToDataURL(img, tw, th, fmt, 0.9);
+        const blob = dataURLToBlob(result);
+        const ext = fmtExt(fmt);
+        const name = file.name.replace(/\.[^.]+$/, '') + `_${tw}x${th}` + ext;
+        const card = makeResultCard(result, name, `${tw}×${th} · ${(blob.size/1024).toFixed(1)} KB`, `Resized from ${img.width}×${img.height}`, blob, name);
+        res.appendChild(card);
+      }
+      res.classList.add('show');
+      btn.disabled = false;
+    });
+  }
+
+  /* ===== CROP ===== */
+  let cropImg = null, cropCanvas, cropCtx;
+  let cropX=0, cropY=0, cropW=0, cropH=0;
+  let dragging=false, startX=0, startY=0;
+  let cropRatioW=0, cropRatioH=0;
+  let displayScale = 1;
+
+  function initCropper(file) {
+    fileToDataURL(file).then(dataURL => {
+      loadImage(dataURL).then(img => {
+        cropImg = img;
+        cropCanvas = document.getElementById('crop-canvas');
+        cropCtx = cropCanvas.getContext('2d');
+        const maxW = Math.min(img.width, 700);
+        displayScale = maxW / img.width;
+        cropCanvas.width = Math.round(img.width * displayScale);
+        cropCanvas.height = Math.round(img.height * displayScale);
+        drawCropOverlay();
+        document.getElementById('crop-controls').style.display = 'block';
+
+        cropCanvas.onmousedown = e => {
+          const r = cropCanvas.getBoundingClientRect();
+          startX = e.clientX - r.left;
+          startY = e.clientY - r.top;
+          cropX = startX; cropY = startY; cropW = 0; cropH = 0;
+          dragging = true;
+        };
+        cropCanvas.onmousemove = e => {
+          if (!dragging) return;
+          const r = cropCanvas.getBoundingClientRect();
+          let dx = e.clientX - r.left - startX;
+          let dy = e.clientY - r.top - startY;
+          if (cropRatioW && cropRatioH) {
+            const ratio = cropRatioW / cropRatioH;
+            dy = Math.sign(dy) * Math.abs(dx) / ratio;
+          }
+          cropX = dx < 0 ? startX + dx : startX;
+          cropY = dy < 0 ? startY + dy : startY;
+          cropW = Math.abs(dx);
+          cropH = Math.abs(dy);
+          drawCropOverlay();
+        };
+        cropCanvas.onmouseup = () => { dragging = false; updateCropInfo(); };
+
+        // Touch support
+        cropCanvas.ontouchstart = e => { e.preventDefault(); const t=e.touches[0]; const r=cropCanvas.getBoundingClientRect(); startX=t.clientX-r.left; startY=t.clientY-r.top; cropX=startX;cropY=startY;cropW=0;cropH=0;dragging=true; };
+        cropCanvas.ontouchmove = e => { e.preventDefault(); if(!dragging)return; const t=e.touches[0]; const r=cropCanvas.getBoundingClientRect(); let dx=t.clientX-r.left-startX; let dy=t.clientY-r.top-startY; if(cropRatioW&&cropRatioH){const ratio=cropRatioW/cropRatioH;dy=Math.sign(dy)*Math.abs(dx)/ratio;} cropX=dx<0?startX+dx:startX;cropY=dy<0?startY+dy:startY;cropW=Math.abs(dx);cropH=Math.abs(dy);drawCropOverlay(); };
+        cropCanvas.ontouchend = () => { dragging=false; updateCropInfo(); };
+      });
+    });
+  }
+
+  function drawCropOverlay() {
+    if (!cropImg) return;
+    cropCtx.clearRect(0, 0, cropCanvas.width, cropCanvas.height);
+    cropCtx.drawImage(cropImg, 0, 0, cropCanvas.width, cropCanvas.height);
+    if (cropW > 2 && cropH > 2) {
+      cropCtx.fillStyle = 'rgba(0,0,0,0.45)';
+      cropCtx.fillRect(0, 0, cropCanvas.width, cropCanvas.height);
+      cropCtx.clearRect(cropX, cropY, cropW, cropH);
+      cropCtx.drawImage(cropImg,
+        cropX/displayScale, cropY/displayScale, cropW/displayScale, cropH/displayScale,
+        cropX, cropY, cropW, cropH);
+      cropCtx.strokeStyle = '#7c6af5';
+      cropCtx.lineWidth = 2;
+      cropCtx.strokeRect(cropX, cropY, cropW, cropH);
+      // Grid lines
+      cropCtx.strokeStyle = 'rgba(255,255,255,0.35)';
+      cropCtx.lineWidth = 0.7;
+      for (let i=1;i<3;i++) {
+        cropCtx.beginPath(); cropCtx.moveTo(cropX+cropW*i/3,cropY); cropCtx.lineTo(cropX+cropW*i/3,cropY+cropH); cropCtx.stroke();
+        cropCtx.beginPath(); cropCtx.moveTo(cropX,cropY+cropH*i/3); cropCtx.lineTo(cropX+cropW,cropY+cropH*i/3); cropCtx.stroke();
+      }
+    }
+  }
+
+  function updateCropInfo() {
+    const rw = Math.round(cropW/displayScale), rh = Math.round(cropH/displayScale);
+    document.getElementById('crop-info').textContent = cropW>2 ? `Selection: ${rw} × ${rh} px` : 'Drag on the image to select a region';
+  }
+
+  function setCropRatio(btn, rw, rh) {
+    document.querySelectorAll('.ratio-row .preset-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    cropRatioW = rw; cropRatioH = rh;
+  }
+
+  function runCrop() {
+    if (!cropImg || cropW < 2 || cropH < 2) { showToast('Draw a selection first!'); return; }
+    const fmt = document.getElementById('crop-fmt').value;
+    const sx = Math.round(cropX / displayScale);
+    const sy = Math.round(cropY / displayScale);
+    const sw = Math.round(cropW / displayScale);
+    const sh = Math.round(cropH / displayScale);
+    const c = document.createElement('canvas');
+    c.width = sw; c.height = sh;
+    c.getContext('2d').drawImage(cropImg, sx, sy, sw, sh, 0, 0, sw, sh);
+    const result = c.toDataURL(fmt, 0.92);
+    const blob = dataURLToBlob(result);
+    const ext = fmtExt(fmt);
+    const name = 'cropped_' + Date.now() + ext;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name; a.click();
+    URL.revokeObjectURL(url);
+    showToast('Cropped image downloaded!');
+  }
+
+  /* ===== UTILS ===== */
+  function fileToDataURL(file) {
+    return new Promise(res => { const r=new FileReader(); r.onload=e=>res(e.target.result); r.readAsDataURL(file); });
+  }
+  function loadImage(src) {
+    return new Promise(res => { const img=new Image(); img.onload=()=>res(img); img.src=src; });
+  }
+  function canvasToDataURL(img, w, h, mime, quality) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    c.getContext('2d').drawImage(img, 0, 0, w, h);
+    return c.toDataURL(mime, quality);
+  }
+  function dataURLToBlob(dataURL) {
+    const [header, data] = dataURL.split(',');
+    const mime = header.match(/:(.*?);/)[1];
+    const binary = atob(data);
+    const arr = new Uint8Array(binary.length);
+    for (let i=0;i<binary.length;i++) arr[i]=binary.charCodeAt(i);
+    return new Blob([arr], {type:mime});
+  }
+  function dataURLByteSize(dataURL) {
+    const base64 = dataURL.split(',')[1];
+    return Math.round(base64.length * 0.75);
+  }
+
+  // Init resize mode display
+  toggleResizeMode();
+</script>
+</body>
+</html>
